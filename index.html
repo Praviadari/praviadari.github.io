@@ -1,235 +1,492 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adari Praveen</title>
-<meta name="description" content="Adari Praveen - mechanical engineer in sales and marketing of industrial heat recovery equipment, Hyderabad.">
-<meta property="og:title" content="Adari Praveen">
+<meta name="description" content="Adari Praveen - mechanical engineer in sales and marketing of industrial heat recovery equipment, Hyderabad. Follow the heat through a boiler, one career stage per section.">
+<meta property="og:title" content="Adari Praveen - Follow the heat">
 <meta property="og:description" content="Mechanical engineer. Heat recovery equipment, from enquiry to order.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://adaripraveen.com/">
 <meta property="og:image" content="https://adaripraveen.com/photo.jpg">
+<meta name="theme-color" content="#0c1a33">
 <link rel="canonical" href="https://adaripraveen.com/">
+<script>
+  document.documentElement.classList.add('js');
+  // if the 3D module never runs (very old browser), still show the page
+  setTimeout(function () { if (window.__heat) return;
+    var i = document.getElementById('intro'); if (i) i.classList.add('done');
+    document.querySelectorAll('.ch .card').forEach(function (c) { c.classList.add('in'); }); }, 4000);
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132a4c'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial' font-weight='700' font-size='26' fill='%23f39c34' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Adari Praveen","url":"https://adaripraveen.com/",
+ "image":"https://adaripraveen.com/photo.jpg","jobTitle":"Engineer - Sales & Marketing",
+ "worksFor":{"@type":"Organization","name":"Thermal Systems (Hyd) Pvt Ltd"},
+ "alumniOf":{"@type":"CollegeOrUniversity","name":"Gayatri Vidya Parishad College of Engineering"},
+ "address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},
+ "email":"mailto:hello@adaripraveen.com",
+ "sameAs":["https://www.linkedin.com/in/adari-praveen","https://github.com/Praviadari"]}
+</script>
 <style>
   :root {
-    --navy: #132a4c; --navy-2: #0c1a33; --orange: #f39c34; --orange-ink: #b8600a;
-    --bg: #f5f7fa; --card: #ffffff; --ink: #18202c; --muted: #5a6474; --line: #e0e5ec;
-    --soft: #eaf0f7; --accent: #1f4277;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0b111b; --card: #131b27; --ink: #e5e9ef; --muted: #98a3b3; --line: #253041;
-            --soft: #1a2535; --accent: #9dbbe6; --orange-ink: #f39c34; }
+    --navy: #0c1a33; --navy-2: #132a4c; --orange: #f39c34; --blue: #5aa9ff;
+    --ink: #eef2f8; --muted: #a9b6c9; --card: rgba(12, 24, 46, .78); --line: rgba(160, 190, 230, .18);
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--navy); color: var(--ink);
          font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
-  a { color: var(--accent); }
+  a { color: var(--orange); }
+  #scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
+  /* Shown when WebGL is missing: the banner's circle pattern instead of the boiler */
+  .no3d #scene { display: none; }
+  .no3d body, body.no3d { background: linear-gradient(160deg, var(--navy-2), var(--navy)); }
+  .no3d .bgpat { display: block; }
+  .bgpat { display: none; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: radial-gradient(circle, transparent 7px, rgba(140,170,215,.18) 7.5px, rgba(140,170,215,.18) 8.5px, transparent 9px);
+    background-size: 26px 26px; }
 
-  /* Hero: same look as the LinkedIn / Facebook banner */
-  .hero { background: linear-gradient(100deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; position: relative; overflow: hidden; }
-  .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image: radial-gradient(circle, transparent 7px, rgba(140,170,215,.28) 7.5px, rgba(140,170,215,.28) 8.5px, transparent 9px);
-    background-size: 26px 26px;
-    -webkit-mask-image: linear-gradient(100deg, #000 0%, rgba(0,0,0,.6) 35%, transparent 70%);
-            mask-image: linear-gradient(100deg, #000 0%, rgba(0,0,0,.6) 35%, transparent 70%); }
-  .hero::after { content: ""; position: absolute; left: 0; top: 18%; width: 180px; height: 120px; pointer-events: none;
-    background-image: radial-gradient(circle, transparent 7px, rgba(243,156,52,.55) 7.5px, rgba(243,156,52,.55) 8.5px, transparent 9px);
-    background-size: 26px 26px; -webkit-mask-image: linear-gradient(90deg, #000, transparent); mask-image: linear-gradient(90deg, #000, transparent); }
-  .hero-in { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 48px 16px 40px;
-             display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
-  .photo { width: 168px; height: 168px; border-radius: 50%; border: 4px solid #fff; display: block;
-           box-shadow: 0 10px 30px rgba(0,0,0,.35); }
-  .tag { margin: 0 0 14px; padding-left: 14px; border-left: 4px solid var(--orange);
-         font-size: clamp(24px, 4.2vw, 36px); line-height: 1.2; font-weight: 700; }
-  .tag span { color: var(--orange); display: block; }
-  h1 { margin: 0; font-size: 22px; font-weight: 600; }
-  .role { margin: 2px 0 0; color: #c9d5e6; font-size: 15px; }
-  .products { margin: 12px 0 0; color: #c9d5e6; font-size: 14px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-  .links a { padding: 8px 16px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 14px;
-             color: #fff; border: 1.5px solid rgba(255,255,255,.35); }
-  .links a.primary { background: var(--orange); border-color: var(--orange); color: #1b1206; }
-  .links a:hover { border-color: #fff; }
-  .links a.primary:hover { background: #ffb04f; }
+  .top { position: fixed; top: 0; left: 0; right: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center;
+         padding: 14px 20px; background: linear-gradient(var(--navy), rgba(12,26,51,0)); }
+  .top .me { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; }
+  .top .me img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--orange); }
+  .top nav { display: flex; gap: 6px; }
+  .top nav a { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px;
+               border-radius: 999px; border: 1px solid var(--line); background: rgba(12,26,51,.5); }
+  .top nav a:hover { border-color: var(--orange); }
 
-  main { max-width: 960px; margin: 0 auto; padding: 8px 16px 24px; }
-  section { margin-top: 36px; }
-  h2 { margin: 0 0 14px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-ink);
-       display: flex; align-items: center; gap: 12px; }
-  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  /* Gas-path rail: where the heat is now */
+  .rail { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); z-index: 3; display: flex; gap: 12px; align-items: stretch; }
+  .thermo { width: 6px; border-radius: 3px; background: linear-gradient(var(--orange), #c9733a 30%, #6f8fbf 70%, var(--blue)); position: relative; }
+  .thermo i { position: absolute; left: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+              background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.2); top: 0; transition: top .15s linear; }
+  .rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .rail li a { color: var(--muted); text-decoration: none; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .rail li a { opacity: 0; transition: opacity .2s; }
+  .rail:hover li a, .rail li.on a { opacity: 1; }
+  .rail li.on a { color: #fff; font-weight: 700; }
+
+  main { position: relative; z-index: 2; }
+  .ch { min-height: 100vh; display: flex; align-items: center; padding: 90px 20px; }
+  .ch .card { max-width: 440px; margin-left: max(20px, 6vw); background: var(--card); border: 1px solid var(--line);
+              border-radius: 18px; padding: 24px 26px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .stage { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em;
+           text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .stage::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
+  h1, h2 { margin: 0 0 8px; line-height: 1.15; }
+  h2 { font-size: 28px; }
+  .role { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .role b { color: var(--ink); font-weight: 600; }
   p { margin: 0 0 10px; }
-  .lead { font-size: 17px; max-width: 720px; }
+  ul { margin: 6px 0 0; padding-left: 18px; color: #d4dceb; }
+  li { margin-bottom: 4px; }
+  .muted { color: var(--muted); font-size: 14px; }
 
-  /* Career timeline */
-  .timeline { list-style: none; margin: 0; padding: 0 0 0 26px; position: relative; }
-  .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
-  .timeline li { position: relative; padding: 0 0 22px; }
-  .timeline li:last-child { padding-bottom: 0; }
-  .timeline li::before { content: ""; position: absolute; left: -26px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
-                         background: var(--card); border: 3px solid var(--accent); }
-  .timeline li.now::before { background: var(--orange); border-color: var(--orange); box-shadow: 0 0 0 4px rgba(243,156,52,.25); }
-  .row { display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; }
-  .row b { font-size: 16px; }
-  .when { color: var(--muted); font-size: 14px; white-space: nowrap; }
-  .sub { color: var(--muted); font-size: 14px; display: block; }
-  .timeline p { margin: 4px 0 0; font-size: 15px; }
+  .hero { min-height: 100vh; }
+  .hero .card { background: transparent; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; max-width: 560px; }
+  .tag { font-size: clamp(32px, 5.4vw, 56px); font-weight: 700; line-height: 1.08; margin: 0 0 18px;
+         padding-left: 16px; border-left: 5px solid var(--orange); }
+  .tag span { color: var(--orange); display: block; }
+  .hero .who { font-size: 18px; margin: 0 0 4px; }
+  .hero .who b { font-size: 22px; }
+  .cue { margin-top: 28px; display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; text-decoration: none; }
+  .cue span { width: 22px; height: 34px; border: 2px solid var(--muted); border-radius: 12px; position: relative; }
+  .cue span::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px;
+                     background: var(--orange); animation: cue 1.6s infinite; }
+  @keyframes cue { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
 
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
-  .card b { font-size: 16px; }
-  .card p { margin: 0; font-size: 15px; color: var(--muted); flex: 1; }
-  .card .meta { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .card a { font-weight: 600; font-size: 14px; text-decoration: none; }
-  .card a:hover { text-decoration: underline; }
-  .badge { display: inline-block; align-self: flex-start; background: var(--soft); color: var(--accent);
-           border-radius: 6px; padding: 1px 8px; font-size: 12px; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chips span { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 13px; color: #d4dceb; }
+  .proj { display: block; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px;
+          color: var(--ink); text-decoration: none; }
+  .proj:hover { border-color: var(--orange); }
+  .proj b { display: block; }
+  .proj span { color: var(--muted); font-size: 14px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .btns a { padding: 9px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 14px;
+            color: var(--ink); border: 1.5px solid var(--line); }
+  .btns a.primary { background: var(--orange); border-color: var(--orange); color: #1b1206; }
+  footer { position: relative; z-index: 2; text-align: center; color: var(--muted); font-size: 12px; padding: 0 16px 28px; }
 
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .list { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 6px 18px; }
-  .list > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .list > div:last-child { border-bottom: 0; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tags span { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-size: 14px; }
+  .plabel { position: fixed; left: 0; top: 0; z-index: 1; pointer-events: none; padding: 4px 10px; border-radius: 6px;
+            background: rgba(243,156,52,.92); color: #1b1206; font-size: 12px; font-weight: 700; letter-spacing: .06em;
+            text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity .3s; transform: translate(-50%, -130%); }
+  .plabel.show { opacity: 1; }
+  .intro { display: none; position: fixed; inset: 0; z-index: 10; background: var(--navy); align-items: center; justify-content: center;
+           gap: 14px; color: var(--muted); font-size: 15px; letter-spacing: .04em; transition: opacity .8s; }
+  html.js .intro { display: flex; }
+  .intro span { width: 14px; height: 14px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 18px 6px rgba(243,156,52,.6);
+                animation: flick .45s infinite alternate; }
+  @keyframes flick { to { transform: scale(1.35); opacity: .7; } }
+  .intro.done { opacity: 0; pointer-events: none; }
+  html.js .ch .card { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+  html.js .ch .card.in { opacity: 1; transform: none; }
 
-  .contact { background: var(--navy); color: #fff; border-radius: 16px; padding: 24px; display: flex;
-             justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .contact p { margin: 0; color: #c9d5e6; }
-  .contact b { color: #fff; font-size: 18px; display: block; }
-  .contact a { background: var(--orange); color: #1b1206; padding: 10px 18px; border-radius: 999px; font-weight: 700; text-decoration: none; }
-  footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 16px 36px; }
-
-  @media (max-width: 680px) {
-    .hero-in { grid-template-columns: 1fr; gap: 20px; padding: 32px 16px 28px; }
-    .photo { width: 116px; height: 116px; }
-    .two { grid-template-columns: 1fr; }
+  @media (max-width: 760px) {
+    .top { padding: 10px 12px; }
+    .top .me span { display: none; }
+    .top nav a { padding: 5px 10px; font-size: 13px; }
+    .rail { display: none; }
+    .ch { align-items: flex-end; padding: 70px 12px 22px; }
+    .ch .card { margin: 0; max-width: none; width: 100%; padding: 18px; }
+    .hero { align-items: flex-end; }
+    .hero .card { padding: 0 4px 10px; }
+    h2 { font-size: 22px; }
+    .ch .card p { font-size: 15px; }
   }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } html.js .ch .card { opacity: 1; transform: none; } .cue span::after { animation: none; } }
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="hero-in">
-    <img class="photo" src="photo.jpg" alt="Adari Praveen" width="168" height="168">
-    <div>
-      <p class="tag">Heat recovery equipment, <span>from enquiry to order</span></p>
-      <h1>Adari Praveen</h1>
-      <p class="role">Mechanical engineer &middot; Sales &amp; Marketing &middot; Hyderabad, India</p>
-      <p class="products">Waste heat recovery boilers &middot; Process gas boilers &middot; Deaerators &middot; Heat exchangers</p>
-      <nav class="links" aria-label="Contact">
-        <a class="primary" href="mailto:hello@adaripraveen.com">Email me</a>
-        <a href="https://www.linkedin.com/in/adari-praveen" rel="me">LinkedIn</a>
-        <a href="https://github.com/Praviadari" rel="me">GitHub</a>
-      </nav>
-    </div>
-  </div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="bgpat"></div>
+
+<header class="top">
+  <a class="me" href="#start"><img src="photo.jpg" alt="" width="34" height="34"><span>Adari Praveen</span></a>
+  <nav aria-label="Contact">
+    <a href="https://www.linkedin.com/in/adari-praveen" rel="me">LinkedIn</a>
+    <a href="https://github.com/Praviadari" rel="me">GitHub</a>
+    <a href="mailto:hello@adaripraveen.com">Email</a>
+  </nav>
 </header>
 
+<aside class="rail" aria-label="Gas path">
+  <div class="thermo"><i id="dot"></i></div>
+  <ol id="railList">
+    <li><a href="#start">Start</a></li>
+    <li><a href="#inlet">Hot gas in</a></li>
+    <li><a href="#superheater">Superheater</a></li>
+    <li><a href="#evaporator">Evaporator</a></li>
+    <li><a href="#economiser">Economiser</a></li>
+    <li><a href="#steam">Steam out</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+</aside>
+
 <main>
-  <section>
-    <h2>About</h2>
-    <p class="lead">I work on industrial heat recovery equipment, from enquiry to order. After two years coordinating the
-       execution of pressure-equipment orders, I now handle enquiries and tenders in sales and marketing.</p>
-    <p class="lead">I also build small software tools with AI-assisted development to take repetitive
-       paperwork and tracking off engineers' desks.</p>
-  </section>
-
-  <section>
-    <h2>Career</h2>
-    <ol class="timeline">
-      <li class="now">
-        <div class="row"><b>Engineer - Sales &amp; Marketing</b><span class="when">Sep 2026 - present</span></div>
-        <span class="sub">Thermal Systems (Hyd) Pvt Ltd, Hyderabad</span>
-        <p>Enquiry registration and tracking, hand-off of RFQs to the proposals team, tender portals, client visits and presentations.</p>
-      </li>
-      <li>
-        <div class="row"><b>Project Engineer - Defence &amp; Aerospace</b><span class="when">May 2026 - Aug 2026</span></div>
-        <span class="sub">Thermal Systems (Hyd) Pvt Ltd</span>
-        <p>Project coordination in ERP and SAP: procurement follow-up, material status and progress reporting.</p>
-      </li>
-      <li>
-        <div class="row"><b>Graduate Engineering Trainee</b><span class="when">May 2025 - May 2026</span></div>
-        <span class="sub">Thermal Systems (Hyd) Pvt Ltd</span>
-        <p>Order execution: work order release, project schedules, vendor follow-up, despatch and billing milestones.</p>
-      </li>
-      <li>
-        <div class="row"><b>Engineering Apprentice - Contract Management</b><span class="when">May 2024 - May 2025</span></div>
-        <span class="sub">Thermal Systems (Hyd) Pvt Ltd</span>
-      </li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>Projects</h2>
-    <div class="cards">
-      <div class="card">
-        <span class="badge">Open source</span>
-        <b>Mridanga Seva</b>
-        <p>Class-management web app for mridanga (khol) kirtan classes, built in TypeScript.</p>
-        <a href="https://github.com/Praviadari/mridanga-seva">View on GitHub &rarr;</a>
-      </div>
-      <div class="card">
-        <span class="badge">2nd prize, Aviskara 2023</span>
-        <b>Drone inspection project</b>
-        <p>Drone-based inspection concept, designed and built during college.</p>
-        <div class="meta"><span>2022 - 2024</span><a href="https://dronesforlife.in">dronesforlife.in &rarr;</a></div>
-      </div>
-      <div class="card">
-        <span class="badge">College</span>
-        <b>Beach-cleaning rover</b>
-        <p>Rover with an excavator arm - Arduino, ultrasonic and IR sensors.</p>
-        <div class="meta"><span>2022</span></div>
-      </div>
+  <section class="ch hero" id="start">
+    <div class="card">
+      <p class="tag">Heat recovery equipment, <span>from enquiry to order</span></p>
+      <p class="who"><b>Adari Praveen</b></p>
+      <p class="role">Mechanical engineer &middot; Sales &amp; Marketing &middot; Hyderabad, India</p>
+      <p class="muted">Hot gas that would be wasted goes in. Steam comes out. Scroll and follow the heat:
+         every section of this boiler is a chapter of my story.</p>
+      <a class="cue" href="#inlet"><span></span>Follow the heat</a>
     </div>
   </section>
 
-  <section class="two">
-    <div>
-      <h2>Internships</h2>
-      <div class="list">
-        <div><div class="row"><b>Hindustan Shipyard Ltd</b><span class="when">Dec 2023 - Jan 2024</span></div>
-             <span class="sub">Repair &amp; maintenance yard, piping department, Visakhapatnam</span></div>
-        <div><div class="row"><b>RINL - Vizag Steel Plant</b><span class="when">Jul 2023</span></div>
-             <span class="sub">CNC gas cutting machine programming and operation</span></div>
-        <div><div class="row"><b>BHEL - HPVP, Visakhapatnam</b><span class="when">May - Jun 2023</span></div>
-             <span class="sub">Mechanical maintenance</span></div>
-        <div><div class="row"><b>AWS Academy (virtual)</b><span class="when">May - Jul 2023</span></div>
-             <span class="sub">AI-ML virtual internship</span></div>
-      </div>
-    </div>
-    <div>
-      <h2>Education</h2>
-      <div class="list">
-        <div><div class="row"><b>B.Tech, Mechanical Engineering</b><span class="when">2024</span></div>
-             <span class="sub">Gayatri Vidya Parishad College of Engineering, Visakhapatnam &middot; First Class</span></div>
-        <div><div class="row"><b>Sea Cadet Corps, Vizag unit</b><span class="when">2015 - 2022</span></div>
-             <span class="sub">Led a 24-cadet platoon at the corps' Golden Jubilee</span></div>
-        <div><b>Certifications</b>
-             <span class="sub">AWS Academy Cloud Foundations, ML Foundations and Cloud Architecting (2023) &middot;
-               Advances in Welding and Joining Technologies, NPTEL (2022) &middot;
-               APSSDC-Siemens CNC Turning, CNC Milling and Solid Edge</span></div>
-        <div><b>Languages</b><span class="sub">Telugu, English, Hindi</span></div>
-      </div>
+  <section class="ch" id="inlet">
+    <div class="card">
+      <div class="stage">Hot gas in &middot; 2015 - 2024</div>
+      <h2>It started with building things</h2>
+      <p>A Sea Cadet in Vizag who led a 24-cadet platoon at the corps' Golden Jubilee. Then a mechanical student who
+         built a beach-cleaning rover, and a drone that won 2nd prize at Aviskara 2023.</p>
+      <p class="muted">B.Tech Mechanical, GVPCE, 2024 &middot; First Class &middot; Internships at BHEL, RINL and Hindustan Shipyard &middot;
+         <a href="https://dronesforlife.in">dronesforlife.in</a></p>
     </div>
   </section>
 
-  <section>
-    <h2>Skills</h2>
-    <div class="tags">
-      <span>Business development</span><span>Tender management</span><span>Project coordination</span>
-      <span>SAP MM / PS</span><span>MS Project</span><span>Excel dashboards</span><span>SolidWorks</span>
-      <span>AutoCAD</span><span>Catia V5</span><span>Python</span><span>FastAPI</span><span>TypeScript</span>
-      <span>Git / GitHub</span>
+  <section class="ch" id="superheater">
+    <div class="card">
+      <div class="stage">Superheater &middot; hottest gas</div>
+      <h2>Thrown into the hottest part first</h2>
+      <p class="role"><b>Engineering Apprentice - Contract Management</b> &middot; May 2024 - May 2025</p>
+      <p>The first tubes face the hottest gas. So did my first year: contract documents and order paperwork,
+         learning how a customer's order becomes work for a factory.</p>
     </div>
   </section>
 
-  <section>
-    <div class="contact">
-      <div><b>Get in touch</b><p>hello@adaripraveen.com &middot; Hyderabad, India</p></div>
-      <a href="mailto:hello@adaripraveen.com">Email me</a>
+  <section class="ch" id="evaporator">
+    <div class="card">
+      <div class="stage">Evaporator &middot; where steam is made</div>
+      <h2>Where the work happens</h2>
+      <p class="role"><b>Graduate Engineering Trainee</b> &middot; May 2025 - May 2026</p>
+      <p>Most of the heat changes hands here, and most of my work did too: taking orders through execution,
+         from work order release to vendor follow-up, despatch and billing milestones.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="economiser">
+    <div class="card">
+      <div class="stage">Economiser &middot; nothing left on the table</div>
+      <h2>Recovering what others miss</h2>
+      <p class="role"><b>Project Engineer - Defence &amp; Aerospace</b> &middot; May 2026 - Aug 2026</p>
+      <p>The economiser takes the last useful heat before the gas leaves. As a project engineer I kept projects
+         moving in ERP and SAP: procurement follow-up, material status, progress reports.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="steam">
+    <div class="card">
+      <div class="stage">Steam out &middot; now</div>
+      <h2>Now I'm where it all starts</h2>
+      <p class="role"><b>Engineer - Sales &amp; Marketing</b> &middot; Sep 2026 - present &middot; Thermal Systems (Hyd) Pvt Ltd</p>
+      <p>Having seen orders from the inside, I now meet them at the first conversation: enquiries, RFQs to the
+         proposals team, tender portals and client visits.</p>
+      <div class="chips"><span>Waste heat recovery boilers</span><span>Process gas boilers</span><span>Deaerators</span><span>Heat exchangers</span></div>
+    </div>
+  </section>
+
+  <section class="ch" id="stack">
+    <div class="card">
+      <div class="stage">Stack &middot; nothing goes to waste</div>
+      <h2>Recovering wasted time, too</h2>
+      <p>After hours I build small tools, with AI-assisted development, that take repetitive work off people's desks.</p>
+      <a class="proj" href="https://github.com/Praviadari/mridanga-seva"><b>Mridanga Seva &rarr;</b><span>Open-source app for kirtan classes</span></a>
+      <a class="proj" href="https://github.com/Praviadari/chandas-compile"><b>chandas-compile &rarr;</b><span>Python framework for Telugu prosody rules</span></a>
+    </div>
+  </section>
+
+  <section class="ch" id="contact">
+    <div class="card">
+      <div class="stage">Contact</div>
+      <h2>Let's talk heat</h2>
+      <p>Enquiries, engineering, or just drones: write to me.</p>
+      <div class="btns">
+        <a class="primary" href="mailto:hello@adaripraveen.com">hello@adaripraveen.com</a>
+        <a href="https://www.linkedin.com/in/adari-praveen" rel="me">LinkedIn</a>
+        <a href="https://github.com/Praviadari" rel="me">GitHub</a>
+      </div>
+      <p class="muted" style="margin-top:14px">Telugu, English, Hindi &middot; Hyderabad, India</p>
     </div>
   </section>
 </main>
-<footer>&copy; 2026 Adari Praveen &middot; Personal page; views are my own. No cookies or tracking.</footer>
+<div id="plabel" class="plabel" aria-hidden="true"></div>
+<div id="intro" class="intro" aria-hidden="true"><span></span>Lighting the burner&hellip;</div>
+<footer>&copy; 2026 Adari Praveen &middot; The boiler is an illustration, not a real design. Views are my own. No cookies or tracking.</footer>
+
+<script type="module">
+import * as THREE from './js/three.module.min.js';
+
+window.__heat = 1;
+const canvas = document.getElementById('scene');
+const intro = document.getElementById('intro'), plabel = document.getElementById('plabel');
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .2 });
+document.querySelectorAll('.ch .card').forEach(c => io.observe(c));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
+catch (e) { document.documentElement.classList.add('no3d'); intro.classList.add('done'); }
+
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0c1a33);
+  scene.fog = new THREE.Fog(0x0c1a33, 22, 48);
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+
+  scene.add(new THREE.HemisphereLight(0xbcd4ff, 0x1a2333, 1.4));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(6, 12, 8); scene.add(sun);
+  const fire = new THREE.PointLight(0xff8a2a, 30, 14, 1.6); fire.position.set(-7, 0, 0); scene.add(fire);
+
+  // ---- Illustrative heat recovery boiler (gas flows along +x, then up the stack) ----
+  const boiler = new THREE.Group(); scene.add(boiler);
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x8fb4e3, transparent: true, opacity: .55 });
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0x2a4a78, transparent: true, opacity: .12, depthWrite: false, side: THREE.DoubleSide });
+  const steel = new THREE.MeshStandardMaterial({ color: 0x9aa7b8, metalness: .35, roughness: .45 });
+  function shell(w, h, d, x, y, z) {
+    const g = new THREE.BoxGeometry(w, h, d);
+    const m = new THREE.Mesh(g, glassMat); m.position.set(x, y, z); boiler.add(m);
+    const l = new THREE.LineSegments(new THREE.EdgesGeometry(g), edgeMat); l.position.copy(m.position); boiler.add(l);
+  }
+  { // inlet duct: square-section taper, small end at the gas inlet
+    const g = new THREE.CylinderGeometry(1, .5, 3.4, 4, 1, true);
+    g.rotateY(Math.PI / 4); g.rotateZ(-Math.PI / 2); g.scale(1, 4.38, 2.26);
+    const m = new THREE.Mesh(g, glassMat); m.position.set(-7.7, 0, 0); boiler.add(m);
+    const l = new THREE.LineSegments(new THREE.EdgesGeometry(g), edgeMat); l.position.copy(m.position); boiler.add(l);
+  }
+  shell(12, 6.2, 3.2, 0, 0, 0);       // main casing
+  shell(2.4, 3.6, 2.4, 7.2, -1.3, 0); // outlet duct to stack
+  // stack
+  const stackG = new THREE.CylinderGeometry(.85, 1, 12.5, 28, 1, true);
+  const stack = new THREE.Mesh(stackG, glassMat); stack.position.set(8.9, 3.1, 0); boiler.add(stack);
+  const stackL = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.CylinderGeometry(.85, 1, 12.5, 14, 4)), edgeMat);
+  stackL.position.copy(stack.position); boiler.add(stackL);
+  // insulated back wall, roof and floor; the front is left open as a cut-away
+  const clad = new THREE.MeshStandardMaterial({ color: 0x33496a, metalness: .2, roughness: .8 });
+  [[12, 6.2, .1, 0, 0, -1.65], [12, .12, 3.3, 0, 3.15, 0], [12, .12, 3.3, 0, -3.15, 0]].forEach(([w, h, d, x, y, z]) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), clad); m.position.set(x, y, z); boiler.add(m);
+  });
+  const grate = new THREE.MeshStandardMaterial({ color: 0x6d7c90, metalness: .5, roughness: .5 });
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(.92, .09, 8, 28), grate); lip.rotation.x = Math.PI / 2; lip.position.set(8.9, 9.35, 0); boiler.add(lip);
+  // roof walkway handrail and access ladder
+  const rail = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(12, .8, 3.3)),
+    new THREE.LineBasicMaterial({ color: 0xf39c34, transparent: true, opacity: .7 }));
+  rail.position.set(0, 3.6, 0); boiler.add(rail);
+  const railG = new THREE.BoxGeometry(.05, 8.3, .05), rungG = new THREE.BoxGeometry(.4, .04, .04);
+  [-5.8, -5.4].forEach(x => { const r = new THREE.Mesh(railG, grate); r.position.set(x, -1, 1.9); boiler.add(r); });
+  for (let y = -4.9; y < 3.1; y += .45) { const r = new THREE.Mesh(rungG, grate); r.position.set(-5.6, y, 1.9); boiler.add(r); }
+
+  // tube banks: superheater, evaporator, economiser
+  const banks = [
+    { name: 'superheater', x0: -4.6, x1: -2.6, rows: 5, color: 0xd96a3a },
+    { name: 'evaporator',  x0: -1.6, x1:  1.6, rows: 8, color: 0xc98f5a },
+    { name: 'economiser',  x0:  2.6, x1:  4.6, rows: 5, color: 0x6f95c9 },
+  ];
+  const tubeG = new THREE.CylinderGeometry(.07, .07, 5.4, 10);
+  const headerG = new THREE.CylinderGeometry(.17, .17, 3, 14); headerG.rotateX(Math.PI / 2);
+  const cols = 7, m4 = new THREE.Matrix4();
+  banks.forEach(b => {
+    b.mat = new THREE.MeshStandardMaterial({ color: b.color, metalness: .4, roughness: .4, emissive: b.color, emissiveIntensity: 0 });
+    const inst = new THREE.InstancedMesh(tubeG, b.mat, b.rows * cols);
+    let k = 0;
+    for (let r = 0; r < b.rows; r++) for (let c = 0; c < cols; c++) {
+      const x = b.x0 + (b.x1 - b.x0) * r / (b.rows - 1);
+      const z = -1.2 + 2.4 * c / (cols - 1) + (r % 2 ? .17 : 0);
+      inst.setMatrixAt(k++, m4.makeTranslation(x, 0, z));
+    }
+    boiler.add(inst);
+    [2.85, -2.85].forEach(y => {
+      const h = new THREE.Mesh(headerG, b.mat); h.position.set((b.x0 + b.x1) / 2, y, 0); boiler.add(h);
+    });
+  });
+  // steam drum with risers
+  const drumMat = new THREE.MeshStandardMaterial({ color: 0xb8c3d2, metalness: .45, roughness: .35, emissive: 0xffffff, emissiveIntensity: 0 });
+  const drum = new THREE.Mesh(new THREE.CapsuleGeometry(.75, 3.6, 8, 24), drumMat);
+  drum.rotation.z = Math.PI / 2; drum.position.set(0, 4.75, 0); boiler.add(drum);
+  const riserG = new THREE.CylinderGeometry(.08, .08, 1.3, 8);
+  [-1.4, -.5, .4, 1.3].forEach(x => { const r = new THREE.Mesh(riserG, steel); r.position.set(x, 3.65, 0); boiler.add(r); });
+  // support legs and a floor grid
+  const legG = new THREE.BoxGeometry(.25, 2, .25);
+  [-5.8, 0, 5.8].forEach(x => [-1.5, 1.5].forEach(z => { const l = new THREE.Mesh(legG, steel); l.position.set(x, -4.1, z); boiler.add(l); }));
+  const grid = new THREE.GridHelper(60, 60, 0x2b4670, 0x1b2e4d); grid.position.y = -5.1; scene.add(grid);
+
+  // ---- Heat particles: orange when hot, blue when the heat has been recovered ----
+  const N = innerWidth < 760 ? 1100 : 2400;
+  const H = 19.2; // horizontal run before the stack (x from -10 to 9.2)
+  const pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+  const P = Array.from({ length: N }, () => ({ s: Math.random() * (H + 11), oy: (Math.random() * 2 - 1) * 2.7,
+    oz: (Math.random() * 2 - 1) * 1.35, ox: (Math.random() * 2 - 1) * .7, ph: Math.random() * 6.28, v: .8 + Math.random() * .5 }));
+  const pg = new THREE.BufferGeometry();
+  pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  pg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.4, 'rgba(255,255,255,.6)');
+    gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const points = new THREE.Points(pg, new THREE.PointsMaterial({ size: .24, map: dotTex, vertexColors: true, transparent: true,
+    depthWrite: false, blending: THREE.AdditiveBlending }));
+  boiler.add(points);
+  const hot = new THREE.Color(0xff7a1a), cold = new THREE.Color(0x4aa3ff), tmp = new THREE.Color();
+  // gas temperature (1 = hot) falls only across the tube banks
+  function temp(x) {
+    const seg = [[-4.6, 1], [-2.6, .78], [-1.6, .78], [1.6, .36], [2.6, .36], [4.6, .1]];
+    if (x <= seg[0][0]) return 1;
+    for (let i = 1; i < seg.length; i++) if (x <= seg[i][0]) {
+      const [a, ta] = seg[i - 1], [b, tb] = seg[i]; return ta + (tb - ta) * (x - a) / (b - a);
+    }
+    return .1;
+  }
+  function stepParticles(dt, t) {
+    for (let i = 0; i < N; i++) {
+      const p = P[i]; p.s += dt * 2.2 * p.v;
+      let x, y, z, T;
+      if (p.s < H) {
+        x = -10 + p.s; const squeeze = x < -6 ? .8 : (x > 6 ? .55 : 1);
+        y = p.oy * squeeze + (x > 6 ? -1.2 : 0) + Math.sin(t * 2 + p.ph + x) * .06; z = p.oz * (x > 6 ? .8 : 1); T = temp(x);
+      } else {
+        const v = p.s - H; x = 8.9 + p.ox; z = p.oz * .55; y = -2.6 + v * 1.1; T = .1;
+        if (y > 9.4) { p.s = 0; }
+      }
+      pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
+      tmp.copy(cold).lerp(hot, T); col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
+    }
+    pg.attributes.position.needsUpdate = true; pg.attributes.color.needsUpdate = true;
+  }
+
+  // steam leaving the drum (white), strongest in the "steam out" chapter
+  const SN = 260, spos = new Float32Array(SN * 3);
+  const S = Array.from({ length: SN }, () => ({ x: (Math.random() * 2 - 1) * 1.8, z: (Math.random() * 2 - 1) * .4,
+    y: Math.random() * 3.2, v: .6 + Math.random() * .6 }));
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(spos, 3));
+  const steamMat = new THREE.PointsMaterial({ size: .4, map: dotTex, color: 0xffffff, transparent: true, opacity: .12,
+    depthWrite: false, blending: THREE.AdditiveBlending });
+  boiler.add(new THREE.Points(sg, steamMat));
+  function stepSteam(dt) {
+    for (let i = 0; i < SN; i++) {
+      const s = S[i]; s.y += dt * s.v; if (s.y > 3.2) s.y = 0;
+      spos[i * 3] = s.x + Math.sin(s.y * 2 + i) * .15 * s.y; spos[i * 3 + 1] = 5.5 + s.y; spos[i * 3 + 2] = s.z + s.y * .2;
+    }
+    sg.attributes.position.needsUpdate = true;
+  }
+
+  // ---- Camera path: one view per chapter ----
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const keys = [
+    { p: V(19, 8.5, 22),  t: V(4, 2.5, 0) },   // start
+    { p: V(-15, 3, 10), t: V(-7, 0, 0) }, // inlet
+    { p: V(-1.8, 2.2, 11),  t: V(-3.6, .3, 0) }, // superheater
+    { p: V(1.5, 1.8, 11.5), t: V(0, .3, 0) },   // evaporator
+    { p: V(5.4, 2.2, 11),     t: V(3.6, .3, 0) },  // economiser
+    { p: V(2.5, 8, 11),   t: V(0, 4.5, 0) },  // steam drum
+    { p: V(16, 6, 15),      t: V(7.5, 4, 0) },  // stack
+    { p: V(-8, 11, 27),    t: V(1, 2, 0) },    // contact
+  ];
+  const glow = [null, null, banks[0], banks[1], banks[2], 'drum', null, null];
+  // a tag on the part each chapter is about
+  const anchors = [null, V(-8.6, 2.6, 1.3), V(-3.6, 3.4, 1.7), V(0, 3.4, 1.7), V(3.6, 3.4, 1.7), V(0, 5.7, 0), V(8.9, 10, 0), null];
+  const names = ['', 'Hot gas inlet', 'Superheater', 'Evaporator', 'Economiser', 'Steam drum', 'Stack', ''];
+  const tv = new THREE.Vector3();
+  let started = false;
+  const sections = [...document.querySelectorAll('main .ch')];
+  const railItems = [...document.querySelectorAll('#railList li')];
+  const dot = document.getElementById('dot');
+  const camPos = keys[0].p.clone(), camTgt = keys[0].t.clone(), wantP = new THREE.Vector3(), wantT = new THREE.Vector3();
+  const ease = f => f * f * (3 - 2 * f);
+  let narrow = false;
+
+  function progress() {
+    const v = scrollY + innerHeight / 2;
+    const c = sections.map(s => s.offsetTop + s.offsetHeight / 2);
+    if (v <= c[0]) return 0;
+    for (let i = 0; i < c.length - 1; i++) if (v < c[i + 1]) return i + (v - c[i]) / (c[i + 1] - c[i]);
+    return c.length - 1;
+  }
+  function resize() {
+    const w = innerWidth, h = innerHeight; narrow = w < 760;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = narrow ? 62 : 52; scene.fog.far = narrow ? 75 : 48;
+    // keep the boiler clear of the text card: right of it on desktop, above it on phones
+    if (narrow) camera.setViewOffset(w, h * 1.5, 0, h * .5, w, h); else camera.setViewOffset(w * 1.3, h, 0, 0, w, h);
+    camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize); resize();
+
+  let last = performance.now(), active = -1;
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, .05); last = now;
+    const k = progress(), i = Math.min(Math.floor(k), keys.length - 2), f = ease(k - i);
+    wantP.lerpVectors(keys[i].p, keys[i + 1].p, f); wantT.lerpVectors(keys[i].t, keys[i + 1].t, f);
+    if (narrow) { // tall phone screens need the camera further back, close-ups most
+      const s = Math.min(1.9, Math.max(1.15, 24 / wantP.distanceTo(wantT))); wantP.sub(wantT).multiplyScalar(s).add(wantT); }
+    const damp = reduce ? 1 : 1 - Math.pow(.001, dt);
+    camPos.lerp(wantP, damp); camTgt.lerp(wantT, damp);
+    camera.position.copy(camPos); camera.lookAt(camTgt);
+
+    const a = Math.round(k);
+    if (a !== active) { active = a; railItems.forEach((li, j) => li.classList.toggle('on', j === a)); }
+    dot.style.top = (k / (keys.length - 1) * 100) + '%';
+    banks.forEach(b => { b.mat.emissiveIntensity += ((glow[a] === b ? .55 : 0) - b.mat.emissiveIntensity) * .1; });
+    drumMat.emissiveIntensity += ((glow[a] === 'drum' ? .25 : 0) - drumMat.emissiveIntensity) * .1;
+    fire.intensity = 26 + Math.sin(now / 180) * 4;
+    steamMat.opacity += ((a === 5 ? .4 : .1) - steamMat.opacity) * .08;
+    const an = anchors[a];
+    if (an) {
+      tv.copy(an).applyMatrix4(boiler.matrixWorld).project(camera);
+      plabel.style.left = ((tv.x * .5 + .5) * innerWidth) + 'px'; plabel.style.top = ((-tv.y * .5 + .5) * innerHeight) + 'px';
+      if (plabel.textContent !== names[a]) plabel.textContent = names[a];
+      plabel.classList.toggle('show', tv.z < 1 && Math.abs(k - a) < .3 && (-tv.y * .5 + .5) * innerHeight > 80); // not under the header
+    } else plabel.classList.remove('show');
+
+    stepParticles(reduce ? dt * .25 : dt, now / 1000); stepSteam(reduce ? dt * .25 : dt);
+    if (!reduce && a === 0) boiler.rotation.y = Math.sin(now / 5000) * .06;
+    renderer.render(scene, camera);
+    if (!started) { started = true; setTimeout(() => intro.classList.add('done'), reduce ? 0 : 900); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
 </body>
 </html>

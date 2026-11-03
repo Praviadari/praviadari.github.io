@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop · Adari Praveen</title>
+<meta name="description" content="Things Adari Praveen builds after hours: a steam and WHRB simulator, a Telugu prosody engine and a kirtan class app. Live demos that run in your browser.">
+<meta property="og:title" content="Adari Praveen - Workshop">
+<meta property="og:description" content="Small tools built after hours. Live demos, problem to result.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adaripraveen.com/workshop.html">
+<meta property="og:image" content="https://adaripraveen.com/workshop/steam.jpg">
+<meta name="theme-color" content="#0c1a33">
+<link rel="canonical" href="https://adaripraveen.com/workshop.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132a4c'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial' font-weight='700' font-size='26' fill='%23f39c34' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #0c1a33; --navy-2: #132a4c; --orange: #f39c34; --blue: #5aa9ff;
+    --ink: #eef2f8; --muted: #a9b6c9; --card: rgba(19, 42, 76, .55); --line: rgba(160, 190, 230, .18);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+         background: linear-gradient(160deg, var(--navy-2), var(--navy) 60%) fixed; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(circle, transparent 7px, rgba(140,170,215,.10) 7.5px, rgba(140,170,215,.10) 8.5px, transparent 9px);
+    background-size: 26px 26px; }
+  a { color: var(--orange); }
+
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; max-width: 1120px; margin: 0 auto; }
+  .top .me { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; }
+  .top .me img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--orange); }
+  .top nav { display: flex; gap: 6px; }
+  .top nav a { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px;
+               border-radius: 999px; border: 1px solid var(--line); background: rgba(12,26,51,.5); }
+  .top nav a:hover { border-color: var(--orange); }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 40px; }
+  .stage { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em;
+           text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .stage::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
+  h1 { margin: 0 0 10px; font-size: clamp(30px, 5vw, 48px); line-height: 1.1; padding-left: 16px; border-left: 5px solid var(--orange); }
+  .lead { color: var(--muted); max-width: 640px; margin: 0 0 30px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .proj { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+          backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .proj figure { margin: 0; aspect-ratio: 16 / 10; background: #09111f; border-bottom: 1px solid var(--line); }
+  .proj figure img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+  .proj .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .proj h2 { margin: 0 0 4px; font-size: 22px; line-height: 1.2; }
+  .kind { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .pr { margin: 0 0 6px; font-size: 15px; }
+  .pr b { color: var(--orange); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-right: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+  .chips span { border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; font-size: 12px; color: #d4dceb; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 16px; }
+  .btns a { padding: 8px 15px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 14px;
+            color: var(--ink); border: 1.5px solid var(--line); }
+  .btns a:hover { border-color: var(--orange); }
+  .btns a.primary { background: var(--orange); border-color: var(--orange); color: #1b1206; }
+  .note { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+  .idea { border-style: dashed; }
+  .idea .body { padding-top: 22px; }
+  .soon { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue);
+          border: 1px solid rgba(90,169,255,.5); border-radius: 999px; padding: 1px 10px; margin-bottom: 10px; }
+
+  .how { margin-top: 34px; color: var(--muted); font-size: 14px; max-width: 760px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 16px 28px; }
+
+  @media (max-width: 760px) {
+    .top { padding: 10px 12px; }
+    .top .me span { display: none; }
+    .top nav a { padding: 5px 10px; font-size: 13px; }
+    main { padding: 18px 16px 32px; }
+    .grid { grid-template-columns: 1fr; gap: 16px; }
+    .proj .body { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="me" href="./"><img src="photo.jpg" alt="" width="34" height="34"><span>Adari Praveen</span></a>
+  <nav aria-label="Site">
+    <a href="./#stack">&larr; Boiler</a>
+    <a href="https://github.com/Praviadari" rel="me">GitHub</a>
+    <a href="mailto:hello@adaripraveen.com">Email</a>
+  </nav>
+</header>
+
+<main>
+  <div class="stage">Stack &middot; the workshop</div>
+  <h1>Things I build after hours</h1>
+  <p class="lead">Small tools that take repetitive work off people's desks, built with AI-assisted development.
+     The demos below run entirely in your browser: no sign-up, no server, made-up data only.</p>
+
+  <div class="grid">
+    <article class="proj">
+      <figure><img src="workshop/steam.jpg" alt="Steam and WHRB simulator: flue gas and steam parameters with live outlet values" width="800" height="500" loading="lazy"></figure>
+      <div class="body">
+        <h2>Steam &amp; WHRB Simulator</h2>
+        <p class="kind">Learning platform &middot; Python</p>
+        <p class="pr"><b>Problem</b>Steam engineering is learnt from static tables and rules of thumb.</p>
+        <p class="pr"><b>Result</b>Eight interactive labs: waste heat boiler heat balance, steam tables, traps, Rankine cycle, heat transfer and boiler start-up.</p>
+        <div class="chips"><span>Streamlit</span><span>Plotly</span><span>IF97-style tables</span><span>162 tests</span></div>
+        <div class="btns"><a class="primary" href="https://steam.adaripraveen.com">Open live demo</a></div>
+        <p class="note">First load takes 20-60 s while Python starts in your browser. Teaching model, not for design.</p>
+      </div>
+    </article>
+
+    <article class="proj">
+      <figure><img src="workshop/chandas.jpg" alt="Chandas Compile: a Telugu line split into aksharas, each marked Guru or Laghu" width="800" height="500" loading="lazy"></figure>
+      <div class="body">
+        <h2>Chandas Compile</h2>
+        <p class="kind">Open source &middot; Python</p>
+        <p class="pr"><b>Problem</b>Telugu metre (chandassu) is checked by ear and by hand.</p>
+        <p class="pr"><b>Result</b>A rule engine that turns each line into a Guru/Laghu bit pattern a computer can check, with the reason for every syllable.</p>
+        <div class="chips"><span>Pure Python</span><span>Finite-state machine</span><span>Pyodide</span></div>
+        <div class="btns"><a class="primary" href="https://chandas.adaripraveen.com">Try it live</a><a href="https://github.com/Praviadari/chandas-compile">Source</a></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <figure><img src="workshop/mridanga.jpg" alt="Mridanga Seva app home screen for a class coordinator, test data" width="800" height="500" loading="lazy"></figure>
+      <div class="body">
+        <h2>Mridanga Seva</h2>
+        <p class="kind">Open source &middot; Android and web app</p>
+        <p class="pr"><b>Problem</b>A drop-in kirtan class kept attendance, progress and follow-up in spreadsheets and chat groups.</p>
+        <p class="pr"><b>Result</b>One app for attendance by QR, levels, follow-up calls, lessons and practice tools. In use with a pilot class since October 2026.</p>
+        <div class="chips"><span>React Native (Expo)</span><span>Supabase</span><span>TypeScript</span></div>
+        <div class="btns"><a class="primary" href="https://mridangaseva.com">Visit mridangaseva.com</a><a href="https://github.com/Praviadari/mridanga-seva">Source</a></div>
+        <p class="note">Screenshot from the test version with made-up people.</p>
+      </div>
+    </article>
+
+    <article class="proj idea">
+      <div class="body">
+        <span class="soon">In progress</span>
+        <h2>mana-ai</h2>
+        <p class="kind">Open source &middot; planning stage</p>
+        <p class="pr"><b>Idea</b>Telugu-first computing: a programming language with Telugu keywords, and a research track for Telugu language models.</p>
+        <div class="btns"><a href="https://github.com/Praviadari/mana-ai">Roadmap on GitHub</a></div>
+      </div>
+    </article>
+  </div>
+
+  <p class="how">How the demos are hosted: built on my machine and served as static files on Cloudflare. Python apps run in the browser
+     with Pyodide, so nothing sleeps and nothing you type leaves your device.</p>
+</main>
+<footer>&copy; 2026 Adari Praveen &middot; Personal projects, not work for my employer. No cookies or tracking.</footer>
+</body>
+</html>

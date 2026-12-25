@@ -25,6 +25,12 @@
     background-image: radial-gradient(circle, transparent 7px, rgba(140,170,215,.10) 7.5px, rgba(140,170,215,.10) 8.5px, transparent 9px);
     background-size: 26px 26px; }
   a { color: var(--orange); }
+  /* Keyboard: a clear ring, and a link past the menus */
+  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  main:focus { outline: none; }
+  .skip { position: fixed; left: 12px; top: 10px; z-index: 20; padding: 10px 16px; border-radius: 999px; background: var(--orange);
+          color: #1b1206; font-weight: 700; font-size: 14px; text-decoration: none; transform: translateY(-80px); }
+  .skip:focus { transform: none; }
 
   .top { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; max-width: 1120px; margin: 0 auto; }
   .top .me { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; }
@@ -78,6 +84,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <header class="top">
   <a class="me" href="./"><img src="photo.jpg" alt="" width="34" height="34"><span>Adari Praveen</span></a>
   <nav aria-label="Site">
@@ -87,11 +94,11 @@
   </nav>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <div class="stage">Stack &middot; the workshop</div>
   <h1>Things I build after hours</h1>
   <p class="lead">Small tools that take repetitive work off people's desks, built with AI-assisted development.
-     The demos below run entirely in your browser: no sign-up, no server, made-up data only.</p>
+     Four of them run in your browser with no sign-up. Mridanga Seva is a real app with accounts and a server.</p>
 
   <div class="grid">
     <article class="proj">
@@ -137,11 +144,11 @@
       <figure><img src="workshop/chandas.jpg" alt="Chandas Compile: a Telugu line split into aksharas, each marked Guru or Laghu" width="800" height="500" loading="lazy"></figure>
       <div class="body">
         <h2>Chandas Compile</h2>
-        <p class="kind">Open source &middot; Python</p>
+        <p class="kind">Python</p>
         <p class="pr"><b>Problem</b>Telugu metre (chandassu) is checked by ear and by hand.</p>
         <p class="pr"><b>Result</b>A rule engine that turns each line into a Guru/Laghu bit pattern a computer can check, with the reason for every syllable.</p>
         <div class="chips"><span>Pure Python</span><span>Finite-state machine</span><span>Pyodide</span></div>
-        <div class="btns"><a class="primary" href="https://chandas.adaripraveen.com">Try it live</a><a href="https://github.com/Praviadari/chandas-compile">Source</a></div>
+        <div class="btns"><a class="primary" href="https://chandas.adaripraveen.com">Try it live</a></div>
       </div>
     </article>
 
@@ -160,18 +167,19 @@
 
     <article class="proj idea">
       <div class="body">
-        <span class="soon">In progress</span>
+        <span class="soon">Idea in work</span>
         <h2>mana-ai</h2>
-        <p class="kind">Open source &middot; planning stage</p>
+        <p class="kind">Early stage, nothing to try yet</p>
         <p class="pr"><b>Idea</b>Telugu-first computing: a programming language with Telugu keywords, and a research track for Telugu language models.</p>
-        <div class="btns"><a href="https://github.com/Praviadari/mana-ai">Roadmap on GitHub</a></div>
       </div>
     </article>
   </div>
 
-  <p class="how">How the demos are hosted: built on my machine and served as static files on Cloudflare. Everything runs in your browser
-     (Python apps through Pyodide), so nothing sleeps and nothing you type leaves your device.</p>
+  <p class="how">Your data: the WHRB, steam and Chandas tools run in your browser, and what you type there stays on your device.
+     The two Python tools (steam and Chandas) load Python from public file servers.
+     The cryogenics hub also runs in your browser, but it counts visits with Cloudflare Web Analytics.
+     Mridanga Seva is different: it has accounts, and it keeps its users' data on a server (Supabase).</p>
 </main>
-<footer>&copy; 2026 Adari Praveen &middot; Personal projects, not work for my employer. No cookies or tracking.</footer>
+<footer>&copy; 2026 Adari Praveen &middot; Personal projects, not work for my employer. This page sets no cookies.</footer>
 </body>
 </html>

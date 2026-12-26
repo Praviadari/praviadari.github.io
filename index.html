@@ -3,192 +3,225 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adari Praveen</title>
+<title>Adari Praveen - heat recovery equipment, Hyderabad</title>
 <meta name="description" content="Adari Praveen - mechanical engineer in sales and marketing of industrial heat recovery equipment, Hyderabad. Follow the heat through a boiler, one career stage per section.">
 <meta property="og:title" content="Adari Praveen - Follow the heat">
 <meta property="og:description" content="Mechanical engineer. Heat recovery equipment, from enquiry to order.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://adaripraveen.com/">
-<meta property="og:image" content="https://adaripraveen.com/photo.jpg">
-<meta name="theme-color" content="#0c1a33">
+<meta property="og:image" content="https://adaripraveen.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A heat recovery boiler with its tube banks open to view, and the name Adari Praveen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9c1d1">
+<link rel="preload" href="fonts/Archivo.woff" as="font" type="font/woff" crossorigin>
 <link rel="canonical" href="https://adaripraveen.com/">
-<script>
-  document.documentElement.classList.add('js');
-  // if the 3D module never runs (very old browser), still show the page
-  setTimeout(function () { if (window.__heat) return;
-    var i = document.getElementById('intro'); if (i) i.classList.add('done');
-    document.querySelectorAll('.ch .card').forEach(function (c) { c.classList.add('in'); }); }, 4000);
-</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132a4c'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial' font-weight='700' font-size='26' fill='%23f39c34' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Adari Praveen","url":"https://adaripraveen.com/",
  "image":"https://adaripraveen.com/photo.jpg","jobTitle":"Engineer - Sales & Marketing",
- "worksFor":{"@type":"Organization","name":"Thermal Systems (Hyd) Pvt Ltd"},
+ "worksFor":{"@type":"Organization","name":"Thermal Systems Private Limited"},
  "alumniOf":{"@type":"CollegeOrUniversity","name":"Gayatri Vidya Parishad College of Engineering"},
  "address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},
  "email":"mailto:hello@adaripraveen.com",
  "sameAs":["https://www.linkedin.com/in/adari-praveen","https://github.com/Praviadari"]}
 </script>
 <style>
-  :root {
-    --navy: #0c1a33; --navy-2: #132a4c; --orange: #f39c34; --blue: #5aa9ff;
-    --ink: #eef2f8; --muted: #a9b6c9; --card: rgba(12, 24, 46, .78); --line: rgba(160, 190, 230, .18);
-  }
+  @font-face { font-family: Archivo; src: url(fonts/Archivo.woff) format("woff"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  :root { --ink: #0f2f3e; --wash: #eef3f5; --floor: #bfc3c4; --sky: #a9c1d1; }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--navy); color: var(--ink);
-         font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
-  a { color: var(--orange); }
-  /* Keyboard: a clear ring, and a link past the menus */
-  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-  main:focus { outline: none; }
-  .skip { position: fixed; left: 12px; top: 10px; z-index: 20; padding: 10px 16px; border-radius: 999px; background: var(--orange);
-          color: #1b1206; font-weight: 700; font-size: 14px; text-decoration: none; transform: translateY(-80px); }
+  html { background: var(--floor); }
+  body { margin: 0; font: 16px/1.5 Archivo, Arial, sans-serif; color: var(--ink); background: var(--floor); }
+  a { color: inherit; }
+  h1, h2, p, ol { margin: 0; }
+  /* Keyboard: a clear ring (dark with a white edge, so it shows on sky, steel and buttons), and a link past the menus */
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 8px #fff; border-radius: 6px; }
+  main:focus { outline: none; box-shadow: none; }
+  .skip { position: fixed; left: 12px; top: 10px; z-index: 20; padding: 11px 18px; border-radius: 8px; background: var(--ink);
+          color: #fff; font-weight: 650; text-decoration: none; transform: translateY(-90px); }
   .skip:focus { transform: none; }
-  #scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
-  /* Shown when WebGL is missing: the banner's circle pattern instead of the boiler */
-  .no3d #scene { display: none; }
-  .no3d body, body.no3d { background: linear-gradient(160deg, var(--navy-2), var(--navy)); }
-  .no3d .bgpat { display: block; }
-  .bgpat { display: none; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background-image: radial-gradient(circle, transparent 7px, rgba(140,170,215,.18) 7.5px, rgba(140,170,215,.18) 8.5px, transparent 9px);
-    background-size: 26px 26px; }
 
-  .top { position: fixed; top: 0; left: 0; right: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center;
-         padding: 14px 20px; background: linear-gradient(var(--navy), rgba(12,26,51,0)); }
-  .top .me { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; }
-  .top .me img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--orange); }
-  .top nav { display: flex; gap: 6px; }
-  .top nav a { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px;
-               border-radius: 999px; border: 1px solid var(--line); background: rgba(12,26,51,.5); }
-  .top nav a:hover { border-color: var(--orange); }
+  .top { position: absolute; top: 0; left: 0; right: 0; z-index: 6; display: flex; justify-content: space-between; align-items: center;
+         height: 64px; padding: 0 40px; pointer-events: none; }
+  .top a { pointer-events: auto; }
+  .top .me { display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; font-weight: 650; }
+  .top .me img { display: block; border-radius: 50%; }
+  .top nav { display: flex; gap: 2px; background: var(--wash); border-radius: 8px; padding: 0 5px; }
+  .top nav a { display: flex; align-items: center; height: 44px; padding: 0 11px; font-weight: 600; font-size: 15px; text-decoration: none; }
+  .top nav a:hover, .pipe a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
-  /* Gas-path rail: where the heat is now */
-  .rail { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); z-index: 3; display: flex; gap: 12px; align-items: stretch; }
-  .thermo { width: 6px; border-radius: 3px; background: linear-gradient(var(--orange), #c9733a 30%, #6f8fbf 70%, var(--blue)); position: relative; }
-  .thermo i { position: absolute; left: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
-              background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.2); top: 0; transition: top .15s linear; }
-  .rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-  .rail li a { color: var(--muted); text-decoration: none; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
-  .rail li a { opacity: 0; transition: opacity .2s; }
-  .rail:hover li a, .rail li.on a { opacity: 1; }
-  .rail li a:focus-visible { opacity: 1; color: #fff; }
-  .rail:has(a:focus-visible) li a { opacity: 1; }
-  .rail li.on a { color: #fff; font-weight: 700; }
+  /* One chapter = one screen: its picture and its text. Without JavaScript or with "reduce motion" they simply stand below each other. */
+  .panel { position: relative; display: flex; min-height: max(100vh, 680px); padding: 86px 40px 72px; overflow: hidden; }
+  .pic { position: absolute; inset: 0; background: linear-gradient(var(--sky), #dcdfe1 60%, var(--floor) 70%); }
+  .pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--x, 0) var(--y, 0%); }   /* where the picture is cropped without JavaScript; with it the script places the picture (arrange) */
+  .right .pic img { object-position: 100% var(--y, 0%); }
+  .card { position: relative; width: 470px; align-self: flex-start; }
+  .low .card { padding: 16px 20px; margin: -8px 0 0 -20px; background: rgba(238, 243, 245, .9); border-radius: 10px; }   /* the tube banks fill the window: their text has a light plate of its own */
+  .low.right .card { margin: -8px -20px 0 0; }
+  @media (min-width: 1001px) and (min-height: 501px) and (max-height: 780px) and (min-aspect-ratio: 1001/1000) { #inlet .card { width: 510px; padding: 16px 20px; margin: -8px 0 0 -20px; background: rgba(238, 243, 245, .9); border-radius: 10px; } }   /* low windows: the trees stand behind this text */
+  .right .panel { justify-content: flex-end; }
+  #superheater .card { width: 490px; } #evaporator .card { width: 470px; } #economiser .card { width: 396px; } #contact .card { width: 440px; }
+  #superheater, #evaporator { --x: 100%; } #start { --y: 40%; } #inlet { --y: 30%; } #steam { --y: 60%; } #stack { --y: 45%; } #contact { --y: 60%; }
+  .fade:has(.low.on) .top .me { background: var(--wash); border-radius: 8px; padding: 0 14px 0 5px; margin-left: -5px; }   /* steel behind the name */
+  .stage { font-weight: 650; font-size: 15px; }
+  h2 { font-size: 46px; line-height: 1.06; font-weight: 680; font-stretch: 108%; letter-spacing: -.025em; margin: 8px 0 16px; }
+  .right h2 { font-size: 40px; }
+  .card p { font-size: 17px; }
+  .card .role { font-size: 16px; line-height: 1.4; font-weight: 550; margin-bottom: 10px; }
+  .card .muted { font-size: 15px; margin-top: 12px; }
 
-  main { position: relative; z-index: 2; }
-  .ch { min-height: 100vh; display: flex; align-items: center; padding: 90px 20px; }
-  .ch .card { max-width: 440px; margin-left: max(20px, 6vw); background: var(--card); border: 1px solid var(--line);
-              border-radius: 18px; padding: 24px 26px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .stage { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em;
-           text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
-  .stage::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
-  h1, h2 { margin: 0 0 8px; line-height: 1.15; }
-  h2 { font-size: 28px; }
-  .role { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
-  .role b { color: var(--ink); font-weight: 600; }
-  p { margin: 0 0 10px; }
-  ul { margin: 6px 0 0; padding-left: 18px; color: #d4dceb; }
-  li { margin-bottom: 4px; }
-  .muted { color: var(--muted); font-size: 14px; }
+  #start .card { width: 760px; max-width: calc(100vw - 80px); }
+  #start .card > * { width: fit-content; }   /* the script keeps the boiler clear of the real lines, not of empty space beside them */
+  .card .tag { font-size: clamp(40px, 4.2vw, 54px); line-height: 1.05; font-weight: 680; font-stretch: 108%; letter-spacing: -.025em; }
+  .tag span { display: block; }
+  .who { font-size: 21px; line-height: 1.3; font-weight: 700; margin-top: 22px; }
+  #start .role { margin: 0; line-height: 1.5; }
+  #start .muted { font-size: 16px; width: 520px; max-width: 100%; }
+  .cue { display: inline-flex; align-items: center; height: 46px; margin-top: 20px; padding: 0 22px; border-radius: 8px;
+         background: var(--ink); color: #fff; font-weight: 650; text-decoration: none; }
 
-  .hero { min-height: 100vh; }
-  .hero .card { background: transparent; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; max-width: 560px; }
-  .tag { font-size: clamp(32px, 5.4vw, 56px); font-weight: 700; line-height: 1.08; margin: 0 0 18px;
-         padding-left: 16px; border-left: 5px solid var(--orange); }
-  .tag span { color: var(--orange); display: block; }
-  .hero .who { font-size: 18px; margin: 0 0 4px; }
-  .hero .who b { font-size: 22px; }
-  .cue { margin-top: 28px; display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; text-decoration: none; }
-  .cue span { width: 22px; height: 34px; border: 2px solid var(--muted); border-radius: 12px; position: relative; }
-  .cue span::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px;
-                     background: var(--orange); animation: cue 1.6s infinite; }
-  @keyframes cue { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chips span { background: var(--wash); border-radius: 6px; padding: 5px 11px; font-size: 14px; font-weight: 550; }
+  .proj { display: block; margin-top: 18px; background: var(--wash); border-radius: 8px; padding: 14px 18px; text-decoration: none; }
+  .proj b { display: block; font-size: 17px; margin-bottom: 3px; }
+  .proj span { display: block; font-size: 14.5px; line-height: 1.4; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .btns a { height: 46px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 8px; background: var(--wash);
+            font-weight: 650; text-decoration: none; }
+  .btns a.primary { background: var(--ink); color: #fff; }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .chips span { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 13px; color: #d4dceb; }
-  .proj { display: block; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px;
-          color: var(--ink); text-decoration: none; }
-  .proj:hover { border-color: var(--orange); }
-  .proj b { display: block; }
-  .proj span { color: var(--muted); font-size: 14px; }
-  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .btns a { padding: 9px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 14px;
-            color: var(--ink); border: 1.5px solid var(--line); }
-  .btns a.primary { background: var(--orange); border-color: var(--orange); color: #1b1206; }
-  footer { position: relative; z-index: 2; text-align: center; color: var(--muted); font-size: 12px; padding: 0 16px 28px; }
+  /* Gas path: the eight chapters in order */
+  .pipe { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; height: 52px; background: var(--wash); }
+  .pipe ol { display: flex; justify-content: space-between; align-items: center; height: 100%; padding: 0 28px; list-style: none; }
+  .pipe a { display: flex; align-items: center; height: 44px; padding: 0 12px; font-size: 15px; font-weight: 550; text-decoration: none; }
+  .pipe a[aria-current] { font-weight: 750; }
 
-  .plabel { position: fixed; left: 0; top: 0; z-index: 1; pointer-events: none; padding: 4px 10px; border-radius: 6px;
-            background: rgba(243,156,52,.92); color: #1b1206; font-size: 12px; font-weight: 700; letter-spacing: .06em;
-            text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity .3s; transform: translate(-50%, -130%); }
-  .plabel.show { opacity: 1; }
-  .intro { display: none; position: fixed; inset: 0; z-index: 10; background: var(--navy); align-items: center; justify-content: center;
-           gap: 14px; color: var(--muted); font-size: 15px; letter-spacing: .04em; transition: opacity .8s; }
-  html.js .intro { display: flex; }
-  .intro span { width: 14px; height: 14px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 18px 6px rgba(243,156,52,.6);
-                animation: flick .45s infinite alternate; }
-  @keyframes flick { to { transform: scale(1.35); opacity: .7; } }
-  .intro.done { opacity: 0; pointer-events: none; }
-  html.js .ch .card { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
-  html.js .ch .card.in { opacity: 1; transform: none; }
+  footer { position: relative; z-index: 4; background: var(--wash); font-size: 13px; padding: 18px 40px 70px; }
+  footer a { display: inline-block; }
 
-  @media (max-width: 760px) {
-    .top { padding: 10px 12px; }
-    .top .me span { display: none; }
-    .top nav a { padding: 5px 10px; font-size: 13px; }
-    .rail { display: none; }
-    .ch { align-items: flex-end; padding: 70px 12px 22px; }
-    .ch .card { margin: 0; max-width: none; width: 100%; padding: 18px; }
-    .hero { align-items: flex-end; }
-    .hero .card { padding: 0 4px 10px; }
-    h2 { font-size: 22px; }
-    .ch .card p:not(.tag) { font-size: 15px; }
-    .hero .who b { font-size: 19px; }
+  /* Large screens: the text grows with the picture */
+  @media (min-width: 1800px) and (min-height: 850px) { .card { zoom: 1.25; } }
+  @media (min-width: 2400px) and (min-height: 1200px) { .card { zoom: 1.6; } }
+
+  /* Small windows wider than high, such as a phone held sideways: the text gets a light plate, the bar below goes */
+  @media (min-aspect-ratio: 1001/1000) and (max-width: 1000px), (min-aspect-ratio: 1001/1000) and (max-height: 500px) {
+    .panel { min-height: max(100vh, 420px); padding-bottom: 24px; }
+    .panel .card, #start .card { max-width: 52vw; margin: 0; padding: 16px 20px; background: rgba(238, 243, 245, .9); border-radius: 10px; }
+    h2, .right h2 { font-size: 32px; } .card .tag { font-size: 34px; } .chips span, .proj, .btns a { background-color: #fff; }
+    .pipe { display: none; } footer { padding-bottom: 24px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } html.js .ch .card { opacity: 1; transform: none; } .cue span::after { animation: none; } }
+
+  /* Phones, and tablets held upright: the upright picture, text in the sky or on the ground */
+  @media (max-aspect-ratio: 1/1) {
+    .top { padding: 0 16px; height: 54px; }
+    .top .me span { display: none; }
+    .top nav { padding: 0 3px; }
+    .top nav a { padding: 0 8px; font-size: 15px; }
+    .panel { min-height: max(100vh, 720px); padding: 60px 16px 16px; }
+    .pic img, .right .pic img { object-position: 50% var(--yp, 0%); }
+    .panel .card, #superheater .card, #evaporator .card, #economiser .card, #contact .card, #start .card { width: 100%; max-width: 560px; }
+    .right .panel { justify-content: flex-start; }
+    #start .card { align-self: stretch; } .low .card { align-self: flex-end; }
+    .low .pic img { object-position: 50% 0; } #stack { --yp: 100%; }
+    #inlet { --yp: 35%; } #steam { --yp: 100%; } #contact { --yp: 50%; }
+    .fade:has(.low.on) .top .me { background: none; padding: 0; margin: 0; }
+    #evaporator .panel { padding-bottom: 24px; }
+    .low .panel .card { margin: 0; padding: 0; background: none; border-radius: 0; isolation: isolate; }
+    .low .card::before { content: ""; position: absolute; z-index: -1; left: -16px; width: 100vw; top: -9px; bottom: 0; background: rgba(226, 231, 233, .93); box-shadow: 0 40px rgba(226, 231, 233, .93); }   /* the ground behind the text becomes a plain light field, up to the edges */
+    h2, .right h2 { font-size: 27px; margin: 3px 0 7px; }
+    .stage { font-size: 13.5px; }
+    .card p { font-size: 15px; line-height: 1.38; }
+    .card .role { font-size: 14px; margin-bottom: 5px; }
+    .card .muted { font-size: 13.5px; margin-top: 7px; }
+    #start .card { display: flex; flex-direction: column; align-items: flex-start; }
+    .card .tag { font-size: min(30px, 7.1vw); line-height: 1.06; }
+    .who { font-size: 18px; margin-top: 10px; }
+    #start .role { font-size: 15px; line-height: 1.35; }
+    #start .muted { font-size: 14.5px; line-height: 1.35; margin-top: auto; }
+    .cue { height: 44px; margin-top: 10px; }
+    .chips { gap: 6px; margin-top: 9px; } .chips span { font-size: 12.5px; padding: 3px 8px; }
+    .proj { margin-top: 10px; padding: 9px 12px; } .proj b { font-size: 15px; } .proj span { font-size: 13px; }
+    .btns { gap: 8px; margin-top: 12px; } .btns a { height: 44px; padding: 0 14px; font-size: 15px; }
+    .pipe { display: none; }
+    footer { padding: 16px 16px 24px; }
+  }
+  /* Shorter phones and tablets: no free ground under the boiler, so the lines there get a light plate */
+  @media (max-width: 760px) and (min-aspect-ratio: 47/100) and (max-aspect-ratio: 1/1), (min-width: 761px) and (max-aspect-ratio: 1/1) {
+    #start .muted { background: var(--wash); border-radius: 8px; padding: 9px 12px; }
+  }
+  @media (min-width: 700px) and (max-aspect-ratio: 1/1) {
+    .panel .card, #superheater .card, #evaporator .card, #economiser .card, #contact .card, #start .card { zoom: 1.35; max-width: 520px; }
+    #start { --yp: 40%; } #inlet { --yp: 55%; } #contact { --yp: 100%; } #stack { --yp: 60%; }
+  }
+  @media (max-width: 620px) { .top .me span { display: none; } }
+  @media (max-width: 359px) { #start .role { max-width: 250px; } .top nav a { font-size: 14px; padding: 0 6px; } .top nav a.gh { display: none; } }
+
+  /* With JavaScript: the pictures stay in place and fade into each other while the page scrolls (class "fade", set at the end of the page) */
+  @media screen {
+    .fade .ch { height: 100vh; }
+    .fade .top { position: fixed; }
+    .fade .panel { position: fixed; inset: 0; min-height: 0; pointer-events: none; }
+    .fade .pic { bottom: auto; height: 100vh; height: 100lvh; display: none; opacity: 0; visibility: hidden; transition: opacity .7s, visibility 0s .7s; }
+    .fade .near .pic { display: block; }
+    .fade .on .pic { display: block; opacity: 1; visibility: visible; transition: opacity .7s, visibility 0s; }
+    .fade .past .pic { opacity: 1; transition: opacity 0s, visibility 0s .7s; }
+    .fade .card { opacity: 0; transition: opacity .2s; }
+    .fade .on .card { opacity: 1; pointer-events: auto; transition: opacity .45s .25s; }
+  }
+
+  /* The live 3D boiler (class "live", set when it is loaded and drawn). It lies under the chapters; the stills above it fade away */
+  #live { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; visibility: hidden; pointer-events: none; }
+  @media screen {
+    .live #live { visibility: visible; }
+    .live .pic { opacity: 0 !important; visibility: hidden !important; transition: opacity .8s, visibility 0s .8s !important; }
+    .live .ch { touch-action: pan-y pinch-zoom; cursor: grab; }   /* a finger moving up or down always scrolls the page */
+    .live .card > * { cursor: auto; } .live .card > a { cursor: pointer; }
+    .live.drag, .live.drag * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+    .live.between .on .card { opacity: 0; pointer-events: none; transition: opacity .2s; }   /* no text while the camera travels */
+    .live.between .top .me, .live.turned .top .me { background: var(--wash); border-radius: 8px; padding: 0 14px 0 5px; margin-left: -5px; }
+    .live.turned .card { background: rgba(238, 243, 245, .9); box-shadow: 0 0 0 16px rgba(238, 243, 245, .9); border-radius: 2px; }   /* boiler turned by hand: it may stand behind the text */
+  }
+  @media screen and (max-aspect-ratio: 1/1) {
+    .live.between .top .me, .live.turned .top .me { background: none; padding: 0; margin: 0; }
+    .live.turned .card { background: none; box-shadow: none; }
+    .live.turned .card > :not(.cue):not(.proj):not(.btns):not(.chips) { background: rgba(238, 243, 245, .92); box-shadow: 0 0 0 5px rgba(238, 243, 245, .92); }
+  }
+  @media (prefers-reduced-motion: reduce) { .fade .card, .fade .on .card, .fade .pic, .fade .on .pic, .live .pic { transition: none !important; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="bgpat"></div>
-
 <header class="top">
-  <a class="me" href="#start"><img src="photo.jpg" alt="" width="34" height="34"><span>Adari Praveen</span></a>
-  <nav aria-label="Contact">
+  <a class="me" aria-label="Adari Praveen, start page" href="#start"><img src="photo.jpg" alt="" width="34" height="34"><span>Adari Praveen</span></a>
+  <nav aria-label="Workshop and contact">
+    <a href="workshop.html">Workshop</a>
     <a href="https://www.linkedin.com/in/adari-praveen" rel="me">LinkedIn</a>
-    <a href="https://github.com/Praviadari" rel="me">GitHub</a>
+    <a class="gh" href="https://github.com/Praviadari" rel="me">GitHub</a>
     <a href="mailto:hello@adaripraveen.com">Email</a>
   </nav>
 </header>
 
-<aside class="rail" aria-label="Gas path">
-  <div class="thermo"><i id="dot"></i></div>
-  <ol id="railList">
-    <li><a href="#start">Start</a></li>
-    <li><a href="#inlet">Hot gas in</a></li>
-    <li><a href="#superheater">Superheater</a></li>
-    <li><a href="#evaporator">Evaporator</a></li>
-    <li><a href="#economiser">Economiser</a></li>
-    <li><a href="#steam">Steam out</a></li>
-    <li><a href="#stack">Stack</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ol>
-</aside>
-
+<canvas id="live" aria-hidden="true"></canvas>
 <main id="main" tabindex="-1">
-  <section class="ch hero" id="start">
+  <section class="ch" id="start">
+    <div class="panel">
+    <picture class="pic"><source media="(max-aspect-ratio: 1/1)" srcset="img/start_phone.webp"><img src="img/start_computer.webp" alt="" fetchpriority="high"></picture>
     <div class="card">
       <p class="tag">Heat recovery equipment, <span>from enquiry to order</span></p>
-      <p class="who"><b>Adari Praveen</b></p>
+      <h1 class="who">Adari Praveen</h1>
       <p class="role">Mechanical engineer &middot; Sales &amp; Marketing &middot; Hyderabad, India</p>
-      <p class="muted">Hot gas that would be wasted goes in. Steam comes out. Scroll and follow the heat:
+      <p class="muted">Waste gas is burnt here and its heat makes steam. Scroll and follow the heat:
          every section of this boiler is a chapter of my story.</p>
-      <a class="cue" href="#inlet"><span></span>Follow the heat</a>
+      <a class="cue" href="#inlet">Follow the heat</a>
+    </div>
     </div>
   </section>
 
   <section class="ch" id="inlet">
+    <div class="panel">
+    <picture class="pic"><source media="(max-aspect-ratio: 1/1)" srcset="img/inlet_phone.webp"><img src="img/inlet_computer.webp" alt="" loading="lazy"></picture>
     <div class="card">
       <div class="stage">Hot gas in &middot; 2015 - 2024</div>
       <h2>It started with building things</h2>
@@ -197,19 +230,25 @@
       <p class="muted">B.Tech Mechanical, GVPCE, 2024 &middot; First Class &middot; Internships at BHEL, RINL and Hindustan Shipyard &middot;
          <a href="https://dronesforlife.in">dronesforlife.in</a></p>
     </div>
-  </section>
-
-  <section class="ch" id="superheater">
-    <div class="card">
-      <div class="stage">Superheater &middot; hottest gas</div>
-      <h2>Thrown into the hottest part first</h2>
-      <p class="role"><b>Engineering Apprentice - Contract Management</b> &middot; May 2024 - May 2025</p>
-      <p>The first tubes face the hottest gas. So did my first year: contract documents and order paperwork,
-         learning how a customer's order becomes work for a factory.</p>
     </div>
   </section>
 
-  <section class="ch" id="evaporator">
+  <section class="ch low" id="superheater">
+    <div class="panel">
+    <picture class="pic"><source media="(max-aspect-ratio: 1/1)" srcset="img/superheater_phone.webp"><img src="img/superheater_computer.webp" alt="" loading="lazy"></picture>
+    <div class="card">
+      <div class="stage">Superheater &middot; hottest gas</div>
+      <h2>Thrown into the hottest part first</h2>
+      <p class="role"><b>Engineering Apprentice - Contract Management</b> &middot; May 2024 - May 2025 &middot; Thermal Systems Private Limited</p>
+      <p>The first tubes face the hottest gas. So did my first year: contract documents and order paperwork,
+         learning how a customer's order becomes work for a factory.</p>
+    </div>
+    </div>
+  </section>
+
+  <section class="ch low" id="evaporator">
+    <div class="panel">
+    <picture class="pic"><source media="(max-aspect-ratio: 1/1)" srcset="img/evaporator_phone.webp"><img src="img/evaporator_computer.webp" alt="" loading="lazy"></picture>
     <div class="card">
       <div class="stage">Evaporator &middot; where steam is made</div>
       <h2>Where the work happens</h2>
@@ -217,9 +256,12 @@
       <p>Most of the heat changes hands here, and most of my work did too: taking orders through execution,
          from work order release to vendor follow-up, despatch and billing milestones.</p>
     </div>
+    </div>
   </section>
 
-  <section class="ch" id="economiser">
+  <section class="ch low right" id="economiser">
+    <div class="panel">
+    <picture class="pic"><source media="(max-aspect-ratio: 1/1)" srcset="img/economiser_phone.webp"><img src="img/economiser_computer.webp" alt="" loading="lazy"></picture>
     <div class="card">
       <div class="stage">Economiser &middot; nothing left on the table</div>
       <h2>Recovering what others miss</h2>
@@ -227,29 +269,38 @@
       <p>The economiser takes the last useful heat before the gas leaves. As a project engineer I kept projects
          moving in ERP and SAP: procurement follow-up, material status, progress reports.</p>
     </div>
+    </div>
   </section>
 
   <section class="ch" id="steam">
+    <div class="panel">
+    <picture class="pic"><source media="(max-aspect-ratio: 1/1)" srcset="img/steam_phone.webp"><img src="img/steam_computer.webp" alt="" loading="lazy"></picture>
     <div class="card">
       <div class="stage">Steam out &middot; now</div>
       <h2>Now I'm where it all starts</h2>
-      <p class="role"><b>Engineer - Sales &amp; Marketing</b> &middot; Sep 2026 - present &middot; Thermal Systems (Hyd) Pvt Ltd</p>
+      <p class="role"><b>Engineer - Sales &amp; Marketing</b> &middot; Sep 2026 - present</p>
       <p>Having seen orders from the inside, I now meet them at the first conversation: enquiries, RFQs to the
          proposals team, tender portals and client visits.</p>
       <div class="chips"><span>Waste heat recovery boilers</span><span>Process gas boilers</span><span>Deaerators</span><span>Heat exchangers</span></div>
     </div>
-  </section>
-
-  <section class="ch" id="stack">
-    <div class="card">
-      <div class="stage">Stack &middot; nothing goes to waste</div>
-      <h2>Recovering wasted time, too</h2>
-      <p>After hours I build small tools, with AI-assisted development, that take repetitive work off people's desks.</p>
-      <a class="proj" href="workshop.html"><b>Open the workshop &rarr;</b><span>A cryogenics simulation hub, a WHRB payback tool, a steam simulator, a Telugu metre engine and Mridanga Seva, with live demos</span></a>
     </div>
   </section>
 
-  <section class="ch" id="contact">
+  <section class="ch" id="stack">
+    <div class="panel">
+    <picture class="pic"><source media="(max-aspect-ratio: 1/1)" srcset="img/stack_phone.webp"><img src="img/stack_computer.webp" alt="" loading="lazy"></picture>
+    <div class="card">
+      <div class="stage">Stack &middot; nothing goes to waste</div>
+      <h2>Recovering wasted time, too</h2>
+      <p>After hours I build small tools, with AI-assisted development, that make heat, cold and Telugu verse easier to see.</p>
+      <a class="proj" href="workshop.html"><b>Open the workshop &rarr;</b><span>A cryogenics simulation hub, a WHRB payback tool, a steam simulator, a Telugu metre engine and Mridanga Seva, with live demos</span></a>
+    </div>
+    </div>
+  </section>
+
+  <section class="ch right" id="contact">
+    <div class="panel">
+    <picture class="pic"><source media="(max-aspect-ratio: 1/1)" srcset="img/contact_phone.webp"><img src="img/contact_computer.webp" alt="" loading="lazy"></picture>
     <div class="card">
       <div class="stage">Contact</div>
       <h2>Let's talk heat</h2>
@@ -259,243 +310,207 @@
         <a href="https://www.linkedin.com/in/adari-praveen" rel="me">LinkedIn</a>
         <a href="https://github.com/Praviadari" rel="me">GitHub</a>
       </div>
-      <p class="muted" style="margin-top:14px">Telugu, English, Hindi &middot; Hyderabad, India</p>
+      <p class="muted">Telugu, English, Hindi &middot; Hyderabad, India</p>
+    </div>
     </div>
   </section>
 </main>
-<div id="plabel" class="plabel" aria-hidden="true"></div>
-<div id="intro" class="intro" aria-hidden="true"><span></span>Lighting the burner&hellip;</div>
-<footer>&copy; 2026 Adari Praveen &middot; The boiler is an illustration, not a real design. Views are my own. This page sets no cookies. The workshop page says how each demo handles your data.</footer>
+<nav class="pipe" aria-label="Gas path">
+  <ol>
+    <li><a href="#start">Start</a></li>
+    <li><a href="#inlet">Hot gas in</a></li>
+    <li><a href="#superheater">Superheater</a></li>
+    <li><a href="#evaporator">Evaporator</a></li>
+    <li><a href="#economiser">Economiser</a></li>
+    <li><a href="#steam">Steam out</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+</nav>
+<footer>&copy; 2026 Adari Praveen &middot; The boiler is an illustration, not a real design. Views are my own. This page sets no cookies. The workshop page says how each demo handles your data. <a href="credits.txt">Credits: worker model, 3D library and font</a></footer>
 
-<script type="module">
-import * as THREE from './js/three.module.min.js';
+<script>
+(function () {
+  var root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)'), upright = matchMedia('(max-aspect-ratio: 1/1)');
+  var ch = [].slice.call(document.querySelectorAll('.ch')), links = [].slice.call(document.querySelectorAll('.pipe a'));
+  var active = -1, ahead = false, width = 0, canvas = document.getElementById('live');
+  var can3d = (function () {   // graphics card present, and no wish to save data
+    var c = navigator.connection;
+    if ((c && c.saveData) || matchMedia('(prefers-reduced-data: reduce)').matches || !window.DecompressionStream || !window.createImageBitmap) return false;
+    try { var g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }), x = g && g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return !!g; } catch (e) { return false; }
+  })();
+  var model = null, live = false;
 
-window.__heat = 1;
-const canvas = document.getElementById('scene');
-const intro = document.getElementById('intro'), plabel = document.getElementById('plabel');
-const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .2 });
-document.querySelectorAll('.ch .card').forEach(c => io.observe(c));
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
-catch (e) { document.documentElement.classList.add('no3d'); intro.classList.add('done'); }
-
-if (renderer) {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0c1a33);
-  scene.fog = new THREE.Fog(0x0c1a33, 22, 48);
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-
-  scene.add(new THREE.HemisphereLight(0xbcd4ff, 0x1a2333, 1.4));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(6, 12, 8); scene.add(sun);
-  const fire = new THREE.PointLight(0xff8a2a, 30, 14, 1.6); fire.position.set(-7, 0, 0); scene.add(fire);
-
-  // ---- Illustrative heat recovery boiler (gas flows along +x, then up the stack) ----
-  const boiler = new THREE.Group(); scene.add(boiler);
-  const edgeMat = new THREE.LineBasicMaterial({ color: 0x8fb4e3, transparent: true, opacity: .55 });
-  const glassMat = new THREE.MeshStandardMaterial({ color: 0x2a4a78, transparent: true, opacity: .12, depthWrite: false, side: THREE.DoubleSide });
-  const steel = new THREE.MeshStandardMaterial({ color: 0x9aa7b8, metalness: .35, roughness: .45 });
-  function shell(w, h, d, x, y, z) {
-    const g = new THREE.BoxGeometry(w, h, d);
-    const m = new THREE.Mesh(g, glassMat); m.position.set(x, y, z); boiler.add(m);
-    const l = new THREE.LineSegments(new THREE.EdgesGeometry(g), edgeMat); l.position.copy(m.position); boiler.add(l);
+  // The chapter that fills most of the window
+  function chapter() {
+    var y = scrollY + innerHeight / 2, i = ch.length - 1;
+    while (i > 0 && ch[i].offsetTop > y) i--;
+    return i;
   }
-  { // inlet duct: square-section taper, small end at the gas inlet
-    const g = new THREE.CylinderGeometry(1, .5, 3.4, 4, 1, true);
-    g.rotateY(Math.PI / 4); g.rotateZ(-Math.PI / 2); g.scale(1, 4.38, 2.26);
-    const m = new THREE.Mesh(g, glassMat); m.position.set(-7.7, 0, 0); boiler.add(m);
-    const l = new THREE.LineSegments(new THREE.EdgesGeometry(g), edgeMat); l.position.copy(m.position); boiler.add(l);
-  }
-  shell(12, 6.2, 3.2, 0, 0, 0);       // main casing
-  shell(2.4, 3.6, 2.4, 7.2, -1.3, 0); // outlet duct to stack
-  // stack
-  const stackG = new THREE.CylinderGeometry(.85, 1, 12.5, 28, 1, true);
-  const stack = new THREE.Mesh(stackG, glassMat); stack.position.set(8.9, 3.1, 0); boiler.add(stack);
-  const stackL = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.CylinderGeometry(.85, 1, 12.5, 14, 4)), edgeMat);
-  stackL.position.copy(stack.position); boiler.add(stackL);
-  // insulated back wall, roof and floor; the front is left open as a cut-away
-  const clad = new THREE.MeshStandardMaterial({ color: 0x33496a, metalness: .2, roughness: .8 });
-  [[12, 6.2, .1, 0, 0, -1.65], [12, .12, 3.3, 0, 3.15, 0], [12, .12, 3.3, 0, -3.15, 0]].forEach(([w, h, d, x, y, z]) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), clad); m.position.set(x, y, z); boiler.add(m);
-  });
-  const grate = new THREE.MeshStandardMaterial({ color: 0x6d7c90, metalness: .5, roughness: .5 });
-  const lip = new THREE.Mesh(new THREE.TorusGeometry(.92, .09, 8, 28), grate); lip.rotation.x = Math.PI / 2; lip.position.set(8.9, 9.35, 0); boiler.add(lip);
-  // roof walkway handrail and access ladder
-  const rail = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(12, .8, 3.3)),
-    new THREE.LineBasicMaterial({ color: 0xf39c34, transparent: true, opacity: .7 }));
-  rail.position.set(0, 3.6, 0); boiler.add(rail);
-  const railG = new THREE.BoxGeometry(.05, 8.3, .05), rungG = new THREE.BoxGeometry(.4, .04, .04);
-  [-5.8, -5.4].forEach(x => { const r = new THREE.Mesh(railG, grate); r.position.set(x, -1, 1.9); boiler.add(r); });
-  for (let y = -4.9; y < 3.1; y += .45) { const r = new THREE.Mesh(rungG, grate); r.position.set(-5.6, y, 1.9); boiler.add(r); }
-
-  // tube banks: superheater, evaporator, economiser
-  const banks = [
-    { name: 'superheater', x0: -4.6, x1: -2.6, rows: 5, color: 0xd96a3a },
-    { name: 'evaporator',  x0: -1.6, x1:  1.6, rows: 8, color: 0xc98f5a },
-    { name: 'economiser',  x0:  2.6, x1:  4.6, rows: 5, color: 0x6f95c9 },
-  ];
-  const tubeG = new THREE.CylinderGeometry(.07, .07, 5.4, 10);
-  const headerG = new THREE.CylinderGeometry(.17, .17, 3, 14); headerG.rotateX(Math.PI / 2);
-  const cols = 7, m4 = new THREE.Matrix4();
-  banks.forEach(b => {
-    b.mat = new THREE.MeshStandardMaterial({ color: b.color, metalness: .4, roughness: .4, emissive: b.color, emissiveIntensity: 0 });
-    const inst = new THREE.InstancedMesh(tubeG, b.mat, b.rows * cols);
-    let k = 0;
-    for (let r = 0; r < b.rows; r++) for (let c = 0; c < cols; c++) {
-      const x = b.x0 + (b.x1 - b.x0) * r / (b.rows - 1);
-      const z = -1.2 + 2.4 * c / (cols - 1) + (r % 2 ? .17 : 0);
-      inst.setMatrixAt(k++, m4.makeTranslation(x, 0, z));
-    }
-    boiler.add(inst);
-    [2.85, -2.85].forEach(y => {
-      const h = new THREE.Mesh(headerG, b.mat); h.position.set((b.x0 + b.x1) / 2, y, 0); boiler.add(h);
+  function show() {
+    var a = chapter();
+    if (live) wake();
+    if (a === active) return;
+    active = a;
+    ch.forEach(function (c, i) {
+      c.classList.toggle('on', i === a);
+      c.classList.toggle('past', i < a);
+      if (!live && (ahead ? Math.abs(i - a) < 2 : i === a)) c.classList.add('near'); // a picture is only loaded once it is "near"
     });
-  });
-  // steam drum with risers
-  const drumMat = new THREE.MeshStandardMaterial({ color: 0xb8c3d2, metalness: .45, roughness: .35, emissive: 0xffffff, emissiveIntensity: 0 });
-  const drum = new THREE.Mesh(new THREE.CapsuleGeometry(.75, 3.6, 8, 24), drumMat);
-  drum.rotation.z = Math.PI / 2; drum.position.set(0, 4.75, 0); boiler.add(drum);
-  const riserG = new THREE.CylinderGeometry(.08, .08, 1.3, 8);
-  [-1.4, -.5, .4, 1.3].forEach(x => { const r = new THREE.Mesh(riserG, steel); r.position.set(x, 3.65, 0); boiler.add(r); });
-  // support legs and a floor grid
-  const legG = new THREE.BoxGeometry(.25, 2, .25);
-  [-5.8, 0, 5.8].forEach(x => [-1.5, 1.5].forEach(z => { const l = new THREE.Mesh(legG, steel); l.position.set(x, -4.1, z); boiler.add(l); }));
-  const grid = new THREE.GridHelper(60, 60, 0x2b4670, 0x1b2e4d); grid.position.y = -5.1; scene.add(grid);
-
-  // ---- Heat particles: orange when hot, blue when the heat has been recovered ----
-  const N = innerWidth < 760 ? 1100 : 2400;
-  const H = 19.2; // horizontal run before the stack (x from -10 to 9.2)
-  const pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
-  const P = Array.from({ length: N }, () => ({ s: Math.random() * (H + 11), oy: (Math.random() * 2 - 1) * 2.7,
-    oz: (Math.random() * 2 - 1) * 1.35, ox: (Math.random() * 2 - 1) * .7, ph: Math.random() * 6.28, v: .8 + Math.random() * .5 }));
-  const pg = new THREE.BufferGeometry();
-  pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  pg.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
-    const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.4, 'rgba(255,255,255,.6)');
-    gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
-  const points = new THREE.Points(pg, new THREE.PointsMaterial({ size: .24, map: dotTex, vertexColors: true, transparent: true,
-    depthWrite: false, blending: THREE.AdditiveBlending }));
-  boiler.add(points);
-  const hot = new THREE.Color(0xff7a1a), cold = new THREE.Color(0x4aa3ff), tmp = new THREE.Color();
-  // gas temperature (1 = hot) falls only across the tube banks
-  function temp(x) {
-    const seg = [[-4.6, 1], [-2.6, .78], [-1.6, .78], [1.6, .36], [2.6, .36], [4.6, .1]];
-    if (x <= seg[0][0]) return 1;
-    for (let i = 1; i < seg.length; i++) if (x <= seg[i][0]) {
-      const [a, ta] = seg[i - 1], [b, tb] = seg[i]; return ta + (tb - ta) * (x - a) / (b - a);
-    }
-    return .1;
+    links.forEach(function (l, i) { if (i === a) l.setAttribute('aria-current', 'step'); else l.removeAttribute('aria-current'); });
   }
-  function stepParticles(dt, t) {
-    for (let i = 0; i < N; i++) {
-      const p = P[i]; p.s += dt * 2.2 * p.v;
-      let x, y, z, T;
-      if (p.s < H) {
-        x = -10 + p.s; const squeeze = x < -6 ? .8 : (x > 6 ? .55 : 1);
-        y = p.oy * squeeze + (x > 6 ? -1.2 : 0) + Math.sin(t * 2 + p.ph + x) * .06; z = p.oz * (x > 6 ? .8 : 1); T = temp(x);
-      } else {
-        const v = p.s - H; x = 8.9 + p.ox; z = p.oz * .55; y = -2.6 + v * 1.1; T = .1;
-        if (y > 9.4) { p.s = 0; }
+  // One screen per chapter needs every text to fit on it; if not (small window, large type), the chapters stand below each other with their stills
+  function mode() {
+    var here = chapter(), was = root.classList.contains('fade'), want = can3d || !still.matches;
+    width = innerWidth;
+    root.classList.toggle('fade', want);
+    if (want && ch.some(function (c) {
+      var p = c.querySelector('.panel'), s = getComputedStyle(p), k = c.querySelector('.card');
+      return k.getBoundingClientRect().height > p.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom) + 1 || k.scrollHeight > k.clientHeight + 2;
+    })) root.classList.remove('fade');
+    if (active >= 0 && was !== root.classList.contains('fade')) scrollTo({ top: ch[here].offsetTop, behavior: 'instant' });
+    arrange();
+    live = !!model && root.classList.contains('fade');
+    if (live) { fit(); at = goal(); draw(); }
+    root.classList.toggle('live', live);
+    if (!live) root.classList.remove('between', 'turned', 'drag');
+    active = -1; show();
+  }
+
+  /* ---- cameras: the part a chapter is about always fills the free part of the window ----
+     cam: position x, y, z and the point looked at x, z (computer, phone); box: the part in metres, x0 x1 y0 y1 z0 z1; still: f and the pixel where the point looked at lands in the picture file, its width and height (chapters/cameras.py, WIDE).
+     boxUp: only in upright windows from 600 px; side: 1 = at the right edge of the free part instead of in its middle; foot: 0 = at its upper edge, 1 = at its lower edge, else in the middle (computer).
+     parts: several boxes instead of one (start on computers): together as wide as the window allows and standing at its lower edge, and none of them behind a text, a button or a bar */
+  var CAMS = [
+    { cam: [[-14, 4.6, 38, -4, 0], [-15, 4.6, 33, -1, 0]], parts: [[-22.9, -9.8, 0, 7.6, -2, 2], [-18, -14.8, 0, 6.8, -3.3, 3.3], [-22, -15.9, 7, 8.9, -.5, .5], [-6.4, -4.5, 9, 13.2, -2.6, -1], [-6, 6, 0, 11.3, -2.6, 2.6], [-4.15, 4.15, 9.9, 15.1, -1, 1.1], [8.5, 12.9, 0, 8, -2.2, 2.2]], boxUp: [-6.5, 6.5, 0, 15.1, -2.7, 3.3], still: [[1700, 1989, 1388, 2741, 2401], [1500, 788, 1275, 1521, 2703]] },
+    { cam: [[-33, 3.2, 19, -13, 0], [-33, 3.2, 19, -13, 0]], box: [-22.9, -6, 0, 8.9, -3.3, 3.3], foot: .85, still: [[1600, 2472, 1703, 3647, 3252], [1000, 466, 1125, 759, 1690]] },
+    { cam: [[-13, 4.8, 24, -3.4, 1.9], [-8.5, 8, 20, -3.4, 1.9]], box: [-4.56, -2.48, 2.91, 8.44, -1.9, 1.88], still: [[3350, 1800, 767, 2637, 1647], [2200, 502, 229, 1039, 1932]] },
+    { cam: [[-9.5, 4.8, 26, 0, 1.9], [-2.5, 8, 20, 0, 1.9]], box: [-1.8, 1.58, 2.91, 8.44, -1.9, 1.88], side: 1, still: [[3500, 1892, 871, 2623, 1668], [2100, 475, 229, 1019, 1962]] },
+    { cam: [[9, 4.8, 22, 3.5, 1.9], [7.5, 8, 20, 3.5, 1.9]], box: [2.55, 4.51, 2.91, 8.44, -1.9, 1.88], still: [[3400, 1005, 895, 2991, 2128], [2200, 415, 231, 1030, 1956]] },
+    { cam: [[-10, 9.6, 26, 1, 0], [-9, 9.6, 28, 1, 0]], box: [-6.4, 4.15, 9.9, 15.1, -2.6, 1.1], still: [[2700, 2683, 1553, 3447, 3278], [2500, 722, 1807, 1056, 2480]] },
+    { cam: [[21, 5, 26, 10.7, 0], [20, 9, 24, 10.7, 0]], box: [8.5, 12.9, 8, 26.5, -2.2, 2.2], still: [[1350, 2278, 1489, 3493, 2523], [950, 771, 2050, 1371, 2711]] },
+    { cam: [[24, 4.6, 34, 6, 0], [23, 4.6, 38, 3, 0]], box: [-22.9, 12.9, 0, 26.5, -3.3, 3.3], still: [[1300, 1430, 1369, 3666, 2306], [1050, 709, 1641, 1299, 2307]] }];
+  var views = [];
+  function free(rects, x0, y0, x1, y1) {   // all empty rectangles between the texts and bars
+    var X = [x0, x1], Y = [y0, y1], out = [];
+    rects = rects.filter(function (r) { return r[2] > x0 && r[0] < x1 && r[3] > y0 && r[1] < y1; });
+    rects.forEach(function (r) { if (r[0] > x0) X.push(r[0]); if (r[2] < x1) X.push(r[2]); if (r[1] > y0) Y.push(r[1]); if (r[3] < y1) Y.push(r[3]); });
+    X.forEach(function (a) { X.forEach(function (b) { if (b > a) Y.forEach(function (c) { Y.forEach(function (d) {
+      if (d > c && !rects.some(function (r) { return r[2] > a && r[0] < b && r[3] > c && r[1] < d; })) out.push([a, c, b, d]);
+    }); }); }); });
+    return out;
+  }
+  function arrange() {
+    var up = +upright.matches, fade = root.classList.contains('fade'), bars = [].slice.call(document.querySelectorAll('.top .me, .top nav, .pipe')).filter(function (e) { return e.offsetHeight; });
+    views = CAMS.map(function (c, i) {
+      var p = ch[i].querySelector('.panel'), img = p.querySelector('img'), o = p.getBoundingClientRect(), w = o.width, h = o.height, H = fade ? canvas.clientHeight || h : h, k = c.cam[up], s = c.still[up], b = up ? c.boxUp || c.box : c.box, side = up || !c.side ? .5 : 1, foot = !up && c.foot || .5, f, cx, cy;
+      var g = 8 + Math.min(w, h) * .012, card = p.querySelector('.card'), rects = [].slice.call(/, 0\)$/.test(getComputedStyle(card).backgroundColor) && !ch[i].classList.contains('low') ? card.children : [card]).map(function (e) { var r = e.getBoundingClientRect(); return [r.left - o.left - g, r.top - o.top - g, r.right - o.left + g, r.bottom - o.top + g]; });
+      bars.forEach(function (e) { var r = e.getBoundingClientRect(), y = e.className === 'pipe' ? h - r.height : (e.parentNode.offsetHeight - r.height) / 2; rects.push([r.left - g, y - g, r.right + g, y + r.height + g]); });
+      var d = Math.hypot(k[3] - k[0], k[4] - k[2]), sx = (k[3] - k[0]) / d, sz = (k[4] - k[2]) / d, low = Math.min(h, innerHeight);
+      var seen = function (b) {   // edges of a box in the picture, for a focal length of 1
+        var u0 = 9, u1 = -9, v0 = 9, v1 = -9;
+        for (var j = 0; j < 8; j++) {
+          var x = b[j & 1] - k[0], y = k[1] - b[2 + (j >> 1 & 1)], q = b[4 + (j >> 2)] - k[2], t = x * sx + q * sz, u = (q * sx - x * sz) / t, v = y / t;
+          u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v);
+        }
+        return [u0, v0, u1, v1];
+      };
+      f = 0;
+      if (!b) {
+        var B = c.parts.map(seen), A = [0, 1, 2, 3].map(function (j) { return Math[j < 2 ? 'min' : 'max'].apply(null, B.map(function (r) { return r[j]; })); }), base = low - g;
+        rects.forEach(function (r) { if (r[2] - r[0] > w) base = Math.min(base, r[1]); });
+        for (var q = (w - 2.5 * g) / (A[2] - A[0]); q * (A[2] - A[0]) > w * .55; q *= .985) {
+          cx = w - g - q * A[2]; cy = base - q * A[3];
+          if (!B.some(function (b) { return rects.some(function (r) { return r[2] > cx + q * b[0] && r[0] < cx + q * b[2] && r[3] > cy + q * b[1] && r[1] < cy + q * b[3]; }); })) { f = q; break; }
+        }
+        b = c.boxUp;   // a low window has no room for all parts around the text: then only the boiler itself, beside the text
       }
-      pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
-      tmp.copy(cold).lerp(hot, T); col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
+      if (!f) {
+        var U = seen(b), u0 = U[0], v0 = U[1], u1 = U[2], v1 = U[3], most = 0;
+        free(rects, g, g, w - g, low - g).forEach(function (r) {
+          var n = Math.min((r[2] - r[0]) / (u1 - u0), (r[3] - r[1]) / (v1 - v0));
+          var area = (r[2] - r[0]) * (r[3] - r[1]);   // of equally good free parts the largest
+          if (n > f * 1.001 || n > f * .999 && area > most) { most = area; f = n; cx = r[0] + (r[2] - r[0] - n * (u1 - u0)) * side - n * u0; cy = r[1] + (r[3] - r[1] - n * (v1 - v0)) * foot - n * v0; }
+        });
+      }
+      var m = f / s[0], S = img.style;   // the still is the same view from the same point, so scaling and moving it gives exactly the live picture
+      S.position = 'absolute'; S.maxWidth = 'none'; S.objectFit = 'fill'; S.width = s[3] * m + 'px'; S.height = s[4] * m + 'px'; S.left = cx - s[1] * m + 'px'; S.top = cy - s[2] * m + 'px';
+      return [k[0], k[1], k[2], k[3], k[4], Math.log(f), cx, cy];
+    });
+    window.boilerViews = views;   // for the checks
+  }
+
+  /* ---- live 3D ---- */
+  var at = 0, turn = 0, lift = 0, time = 9, last = 0, lastInput = 0, frame = 0, odd = false, dpr = 1, slow = 0, count = 0, before = 0;
+  function place() {   // scroll position in chapters, 0 to 7
+    var i = ch.length - 1, y = scrollY;
+    while (i > 0 && ch[i].offsetTop > y) i--;
+    return i === ch.length - 1 ? i : i + (y - ch[i].offsetTop) / (ch[i + 1].offsetTop - ch[i].offsetTop);
+  }
+  function goal() {    // the camera rests at each chapter and travels in between
+    var p = place(), i = Math.floor(p), k = Math.min(1, Math.max(0, (p - i - .15) / .7));
+    return i + k * k * (3 - 2 * k);
+  }
+  function fit() {
+    model.size(canvas.clientWidth || innerWidth, canvas.clientHeight || innerHeight, dpr);
+  }
+  function draw() { model.draw(at, turn, lift, time, views); }
+  function texts() {
+    var p = place(), g = goal();
+    root.classList.toggle('between', Math.abs(p - Math.round(p)) > .2 || Math.abs(at - g) > .03);
+    root.classList.toggle('turned', Math.abs(turn) > .03 || Math.abs(lift) > .3);
+  }
+  function wake() { lastInput = performance.now(); if (!frame) { last = 0; frame = requestAnimationFrame(tick); } }
+  function tick(now) {
+    frame = 0;
+    if (!live) return;
+    var dt = last ? Math.min(.1, (now - last) / 1000) : .016, raw = last ? now - last : 0, g = goal(), d = g - at, moving, p = place();
+    last = now;
+    if (still.matches) at = g; else { var v = d * (1 - Math.exp(-dt * 7)), most = dt * 5; at += Math.max(-most, Math.min(most, v)); if (Math.abs(g - at) < .0004) at = g; }
+    if (before !== p) { var f = Math.max(0, 1 - Math.abs(p - before) * 3); turn *= f; lift *= f; before = p; if (Math.abs(turn) < .004) turn = 0; if (Math.abs(lift) < .03) lift = 0; }   // scrolling on turns the boiler back
+    moving = at !== g || now - lastInput < 150;
+    texts();
+    if (!still.matches) time += dt;
+    odd = !odd;
+    if (moving || odd) draw();                         // gas and steam alone: every second frame
+    if (moving && raw) {                               // too slow for this device: fewer pixels, in the end the stills
+      slow += raw; if (++count === 20) { var ms = slow / 20; slow = count = 0; if (ms > 120 && dpr <= .8) return drop(); if (ms > 45 && dpr > .8) { dpr = Math.max(.8, dpr * .75); fit(); draw(); } }
     }
-    pg.attributes.position.needsUpdate = true; pg.attributes.color.needsUpdate = true;
+    if (moving || (!still.matches && now - lastInput < 30000)) frame = requestAnimationFrame(tick);   // after half a minute without a visitor nothing is drawn any more
   }
-
-  // steam leaving the drum (white), strongest in the "steam out" chapter
-  const SN = 260, spos = new Float32Array(SN * 3);
-  const S = Array.from({ length: SN }, () => ({ x: (Math.random() * 2 - 1) * 1.8, z: (Math.random() * 2 - 1) * .4,
-    y: Math.random() * 3.2, v: .6 + Math.random() * .6 }));
-  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(spos, 3));
-  const steamMat = new THREE.PointsMaterial({ size: .4, map: dotTex, color: 0xffffff, transparent: true, opacity: .12,
-    depthWrite: false, blending: THREE.AdditiveBlending });
-  boiler.add(new THREE.Points(sg, steamMat));
-  function stepSteam(dt) {
-    for (let i = 0; i < SN; i++) {
-      const s = S[i]; s.y += dt * s.v; if (s.y > 3.2) s.y = 0;
-      spos[i * 3] = s.x + Math.sin(s.y * 2 + i) * .15 * s.y; spos[i * 3 + 1] = 5.5 + s.y; spos[i * 3 + 2] = s.z + s.y * .2;
-    }
-    sg.attributes.position.needsUpdate = true;
+  function drop() { model = null; can3d = false; ahead = true; mode(); }
+  function start() {
+    if (!can3d) { ahead = true; active = -1; show(); return; }
+    var small = Math.min(screen.width, screen.height) <= 820 && matchMedia('(pointer: coarse)').matches || innerWidth <= 480, px = Math.max(1.5, Math.min(devicePixelRatio || 1, 2));   // at least 1.5: thin rails and seams stay calm
+    dpr = Math.min(px, Math.sqrt(3.7e6 / (innerWidth * innerHeight)));
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (model) drop(); });
+    import('./3d/boiler.js').then(function (m) { return m.boiler(canvas, { small: small }); }).then(function (m) { model = m; before = place(); mode(); wake(); }).catch(function () { drop(); });
   }
+  // Turning by hand: sideways with a finger, in both directions with the mouse
+  var hold = null;
+  document.getElementById('main').addEventListener('pointerdown', function (e) { if (live && e.isPrimary && !e.button && !e.target.closest(e.pointerType === 'mouse' ? '.card > *' : 'a')) hold = { x: e.clientX, y: e.clientY, id: e.pointerId, mouse: e.pointerType === 'mouse' }; });
+  addEventListener('pointermove', function (e) {
+    if (!hold || e.pointerId !== hold.id || !live) return;
+    turn = Math.max(-.4, Math.min(.4, turn - (e.clientX - hold.x) * (hold.mouse ? .0022 : .0034)));
+    if (hold.mouse) lift = Math.max(-2.5, Math.min(4.5, lift + (e.clientY - hold.y) * .014));
+    hold.x = e.clientX; hold.y = e.clientY; if (hold.mouse && !root.classList.contains('drag')) getSelection().removeAllRanges(); root.classList.add('drag'); wake();
+  });
+  ['pointerup', 'pointercancel', 'blur'].forEach(function (n) { addEventListener(n, function () { hold = null; root.classList.remove('drag'); }); });
 
-  // ---- Camera path: one view per chapter ----
-  const V = (x, y, z) => new THREE.Vector3(x, y, z);
-  const keys = [
-    { p: V(19, 8.5, 22),  t: V(4, 2.5, 0) },   // start
-    { p: V(-15, 3, 10), t: V(-7, 0, 0) }, // inlet
-    { p: V(-1.8, 2.2, 11),  t: V(-3.6, .3, 0) }, // superheater
-    { p: V(1.5, 1.8, 11.5), t: V(0, .3, 0) },   // evaporator
-    { p: V(5.4, 2.2, 11),     t: V(3.6, .3, 0) },  // economiser
-    { p: V(2.5, 8, 11),   t: V(0, 4.5, 0) },  // steam drum
-    { p: V(16, 6, 15),      t: V(7.5, 4, 0) },  // stack
-    { p: V(-8, 11, 27),    t: V(1, 2, 0) },    // contact
-  ];
-  const glow = [null, null, banks[0], banks[1], banks[2], 'drum', null, null];
-  // a tag on the part each chapter is about
-  const anchors = [null, V(-8.6, 2.6, 1.3), V(-3.6, 3.4, 1.7), V(0, 3.4, 1.7), V(3.6, 3.4, 1.7), V(0, 5.7, 0), V(8.9, 10, 0), null];
-  const names = ['', 'Hot gas inlet', 'Superheater', 'Evaporator', 'Economiser', 'Steam drum', 'Stack', ''];
-  const tv = new THREE.Vector3();
-  let started = false;
-  const sections = [...document.querySelectorAll('main .ch')];
-  const railItems = [...document.querySelectorAll('#railList li')];
-  const dot = document.getElementById('dot');
-  const camPos = keys[0].p.clone(), camTgt = keys[0].t.clone(), wantP = new THREE.Vector3(), wantT = new THREE.Vector3();
-  const ease = f => f * f * (3 - 2 * f);
-  let narrow = false;
-
-  function progress() {
-    const v = scrollY + innerHeight / 2;
-    const c = sections.map(s => s.offsetTop + s.offsetHeight / 2);
-    if (v <= c[0]) return 0;
-    for (let i = 0; i < c.length - 1; i++) if (v < c[i + 1]) return i + (v - c[i]) / (c[i + 1] - c[i]);
-    return c.length - 1;
-  }
-  function resize() {
-    const w = innerWidth, h = innerHeight; narrow = w < 760;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = narrow ? 62 : 52; scene.fog.far = narrow ? 75 : 48;
-    // keep the boiler clear of the text card: right of it on desktop, above it on phones
-    if (narrow) camera.setViewOffset(w, h * 1.5, 0, h * .5, w, h); else camera.setViewOffset(w * 1.3, h, 0, 0, w, h);
-    camera.updateProjectionMatrix();
-  }
-  addEventListener('resize', resize); resize();
-
-  let last = performance.now(), active = -1;
-  function frame(now) {
-    const dt = Math.min((now - last) / 1000, .05); last = now;
-    const k = progress(), i = Math.min(Math.floor(k), keys.length - 2), f = ease(k - i);
-    wantP.lerpVectors(keys[i].p, keys[i + 1].p, f); wantT.lerpVectors(keys[i].t, keys[i + 1].t, f);
-    if (narrow) { // tall phone screens need the camera further back, close-ups most
-      const s = Math.min(1.9, Math.max(1.15, 24 / wantP.distanceTo(wantT))); wantP.sub(wantT).multiplyScalar(s).add(wantT); }
-    const damp = reduce ? 1 : 1 - Math.pow(.001, dt);
-    camPos.lerp(wantP, damp); camTgt.lerp(wantT, damp);
-    camera.position.copy(camPos); camera.lookAt(camTgt);
-
-    const a = Math.round(k);
-    if (a !== active) { active = a; railItems.forEach((li, j) => li.classList.toggle('on', j === a)); }
-    dot.style.top = (k / (keys.length - 1) * 100) + '%';
-    banks.forEach(b => { b.mat.emissiveIntensity += ((glow[a] === b ? .55 : 0) - b.mat.emissiveIntensity) * .1; });
-    drumMat.emissiveIntensity += ((glow[a] === 'drum' ? .25 : 0) - drumMat.emissiveIntensity) * .1;
-    fire.intensity = 26 + Math.sin(now / 180) * 4;
-    steamMat.opacity += ((a === 5 ? .4 : .1) - steamMat.opacity) * .08;
-    const an = anchors[a];
-    if (an) {
-      tv.copy(an).applyMatrix4(boiler.matrixWorld).project(camera);
-      plabel.style.left = ((tv.x * .5 + .5) * innerWidth) + 'px'; plabel.style.top = ((-tv.y * .5 + .5) * innerHeight) + 'px';
-      if (plabel.textContent !== names[a]) plabel.textContent = names[a];
-      plabel.classList.toggle('show', tv.z < 1 && Math.abs(k - a) < .3 && (-tv.y * .5 + .5) * innerHeight > 80); // not under the header
-    } else plabel.classList.remove('show');
-
-    stepParticles(reduce ? dt * .25 : dt, now / 1000); stepSteam(reduce ? dt * .25 : dt);
-    if (!reduce && a === 0) boiler.rotation.y = Math.sin(now / 5000) * .06;
-    renderer.render(scene, camera);
-    if (!started) { started = true; setTimeout(() => intro.classList.add('done'), reduce ? 0 : 900); }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-}
+  mode();
+  addEventListener('scroll', show, { passive: true });
+  addEventListener('resize', function () { if (innerWidth !== width || innerWidth > 760) mode(); }); // not when a phone hides its address bar
+  if (still.addEventListener) still.addEventListener('change', mode);
+  if (document.fonts) document.fonts.ready.then(mode);
+  document.addEventListener('visibilitychange', function () { if (live && !document.hidden) wake(); });
+  // The boiler (or, without it, the next picture) is loaded only after the first screen is complete
+  addEventListener('load', start);
+  // Keyboard: a link inside a chapter brings its chapter on the screen
+  document.addEventListener('focusin', function (e) {
+    var c = e.target.closest('.ch');
+    if (c && root.classList.contains('fade') && (ch.indexOf(c) !== active || Math.abs(place() - active) > .2)) { scrollTo({ top: c.offsetTop, behavior: 'instant' }); show(); }
+  });
+})();
 </script>
 </body>
 </html>

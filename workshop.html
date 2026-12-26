@@ -57,7 +57,7 @@
   .ig { grid-column: span 7; } .wh { grid-column: span 5; } .st { grid-column: span 5; } .cd { grid-column: span 7; }
   .ig figure, .wh figure { height: clamp(260px, 26.5vw, 380px); }
   .st figure, .cd figure { height: clamp(210px, 21vw, 300px); }
-  .proj.wh figure { background: #112546; } .proj.wh figure img { object-fit: contain; padding: 14px; }
+  .proj.wh figure img { object-position: 50% 100%; }   /* the numbers stand at the lower edge: never cut them */
   .proj.ig figure { background: #fff; border: 1px solid var(--tint); } .proj.ig figure img, .proj.cd figure img { object-fit: contain; }
   .proj.cd figure { background: #0f2341; }
   .ms { grid-column: span 8; display: flex; gap: 24px; }
@@ -126,7 +126,7 @@
     </article>
 
     <article class="proj wh">
-      <figure><img src="workshop/whrb.webp" alt="Payback estimator, example result: 19.0 t/h steam, 4.38 MW net power, 1.5 years simple payback" width="960" height="698"></figure>
+      <figure><img src="workshop/whrb.webp" alt="A heat recovery boiler with its tube banks coloured by gas temperature; example result: 19.0 t/h steam, 4.38 MW net power, 1.5 years payback" width="960" height="698"></figure>
       <div class="body">
         <h2>WHRB Payback Estimator</h2>
         <p class="kind">Techno-commercial tool &middot; JavaScript</p>

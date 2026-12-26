@@ -30,7 +30,7 @@
 </script>
 <style>
   @font-face { font-family: Archivo; src: url(fonts/Archivo.woff) format("woff"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-  :root { --ink: #0f2f3e; --wash: #eef3f5; --floor: #bfc3c4; --sky: #a9c1d1; }
+  :root { --ink: #0f2f3e; --wash: #eef3f5; --floor: #bfc3c4; --sky: #a9c1d1; --frost: blur(12px) contrast(.55) brightness(1.35) saturate(1.5); }
   * { box-sizing: border-box; }
   html { background: var(--floor); }
   body { margin: 0; font: 16px/1.5 Archivo, Arial, sans-serif; color: var(--ink); background: var(--floor); }
@@ -79,8 +79,12 @@
   .who { font-size: 21px; line-height: 1.3; font-weight: 700; margin-top: 22px; }
   #start .role { margin: 0; line-height: 1.5; }
   #start .muted { font-size: 16px; width: 520px; max-width: 100%; }
-  .cue { display: inline-flex; align-items: center; height: 46px; margin-top: 20px; padding: 0 22px; border-radius: 8px;
+  .cue { display: inline-flex; align-items: center; height: 46px; margin-top: 20px; padding: 0 18px; border-radius: 8px;
          background: var(--ink); color: #fff; font-weight: 650; text-decoration: none; }
+
+  .cue .down { margin-left: 8px; }
+  /* Upright windows: a round button to the next chapter; the script makes it and keeps the boiler clear of it */
+  .next { display: none; position: fixed; z-index: 5; left: 50%; margin: 0 0 0 -23px; width: 46px; height: 46px; padding: 0; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--wash); color: var(--ink); cursor: pointer; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .chips span { background: var(--wash); border-radius: 6px; padding: 5px 11px; font-size: 14px; font-weight: 550; }
@@ -105,6 +109,14 @@
   @media (min-width: 1800px) and (min-height: 850px) { .card { zoom: 1.25; } }
   @media (min-width: 2400px) and (min-height: 1200px) { .card { zoom: 1.6; } }
 
+  /* Frosted glass: menu, name plate and the bar below. The filter also lifts dark steel behind it, so the words stay readable on a thin tint */
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    @media not (prefers-reduced-transparency: reduce) {
+      .top nav, .pipe, .next, .fade:has(.low.on) .top .me { background: rgba(238, 243, 245, .45); -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5), 0 2px 12px rgba(15, 47, 62, .16); }
+      .slow .top nav, .slow .next { background: rgba(238, 243, 245, .8); -webkit-backdrop-filter: none; backdrop-filter: none; }   /* a phone with a slow graphics chip: the same edge, more tint, no blur */
+    }
+  }
+
   /* Small windows wider than high, such as a phone held sideways: the text gets a light plate, the bar below goes */
   @media (min-aspect-ratio: 1001/1000) and (max-width: 1000px), (min-aspect-ratio: 1001/1000) and (max-height: 500px) {
     .panel { min-height: max(100vh, 420px); padding-bottom: 24px; }
@@ -126,10 +138,10 @@
     #start .card { align-self: stretch; } .low .card { align-self: flex-end; }
     .low .pic img { object-position: 50% 0; } #stack { --yp: 100%; }
     #inlet { --yp: 35%; } #steam { --yp: 100%; } #contact { --yp: 50%; }
-    .fade:has(.low.on) .top .me { background: none; padding: 0; margin: 0; }
+    .fade:has(.low.on) .top .me { background: none; padding: 0; margin: 0; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
     #evaporator .panel { padding-bottom: 24px; }
     .low .panel .card { margin: 0; padding: 0; background: none; border-radius: 0; isolation: isolate; }
-    .low .card::before { content: ""; position: absolute; z-index: -1; left: -16px; width: 100vw; top: -9px; bottom: 0; background: rgba(226, 231, 233, .93); box-shadow: 0 40px rgba(226, 231, 233, .93); }   /* the ground behind the text becomes a plain light field, up to the edges */
+    .low .card::before { content: ""; position: absolute; z-index: -1; left: -16px; width: 100vw; top: -9px; bottom: 0; background: rgba(226, 231, 233, .93); box-shadow: 0 120px rgba(226, 231, 233, .93); }   /* the ground behind the text becomes a plain light field, up to the edges */
     h2, .right h2 { font-size: 27px; margin: 3px 0 7px; }
     .stage { font-size: 13.5px; }
     .card p { font-size: 15px; line-height: 1.38; }
@@ -162,13 +174,20 @@
   @media screen {
     .fade .ch { height: 100vh; }
     .fade .top { position: fixed; }
-    .fade .panel { position: fixed; inset: 0; min-height: 0; pointer-events: none; }
-    .fade .pic { bottom: auto; height: 100vh; height: 100lvh; display: none; opacity: 0; visibility: hidden; transition: opacity .7s, visibility 0s .7s; }
+    .fade .panel { position: fixed; inset: 0; min-height: 0; overflow: visible; pointer-events: none; }
+    @supports (height: 100svh) { .fade .panel { bottom: auto; height: 100svh; } }   /* the window with the phone's address bar showing: no text jumps when the bar hides */
+    .fade .pic { bottom: auto; height: 100vh; height: 100lvh; overflow: hidden; display: none; opacity: 0; visibility: hidden; transition: opacity .7s, visibility 0s .7s; }
     .fade .near .pic { display: block; }
     .fade .on .pic { display: block; opacity: 1; visibility: visible; transition: opacity .7s, visibility 0s; }
     .fade .past .pic { opacity: 1; transition: opacity 0s, visibility 0s .7s; }
     .fade .card { opacity: 0; transition: opacity .2s; }
     .fade .on .card { opacity: 1; pointer-events: auto; transition: opacity .45s .25s; }
+    .next { transition: opacity .45s .25s, visibility 0s; }
+    .next.end { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+  }
+  @media screen and (max-aspect-ratio: 1/1) {   /* only with the live 3D: the stills have no spare edge for the smaller boiler */
+    .live .next { display: flex; top: calc(100vh - 58px); top: calc(100svh - 58px - env(safe-area-inset-bottom, 0px)); }   /* measured from the top: it does not jump when the address bar hides */
+    .live .low .panel, .live #evaporator .panel { padding-bottom: 68px; }
   }
 
   /* The live 3D boiler (class "live", set when it is loaded and drawn). It lies under the chapters; the stills above it fade away */
@@ -180,15 +199,12 @@
     .live .card > * { cursor: auto; } .live .card > a { cursor: pointer; }
     .live.drag, .live.drag * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
     .live.between .on .card { opacity: 0; pointer-events: none; transition: opacity .2s; }   /* no text while the camera travels */
-    .live.between .top .me, .live.turned .top .me { background: var(--wash); border-radius: 8px; padding: 0 14px 0 5px; margin-left: -5px; }
-    .live.turned .card { background: rgba(238, 243, 245, .9); box-shadow: 0 0 0 16px rgba(238, 243, 245, .9); border-radius: 2px; }   /* boiler turned by hand: it may stand behind the text */
+    /* boiler turned by hand, it may stand behind the text: a soft light around the letters, no plate */
+    .live.turned .card, .live.turned .top .me, .live.between .top .me { text-shadow: 0 0 2px var(--wash), 0 0 3px var(--wash), 0 0 4px var(--wash), 0 0 6px var(--wash), 0 0 8px var(--wash), 0 0 10px var(--wash), 0 0 14px var(--wash), 0 0 18px var(--wash); }
+    .live.turned .card :is(h2, .tag) { text-shadow: 0 0 3px var(--wash), 0 0 6px var(--wash), 0 0 10px var(--wash), 0 0 16px var(--wash); }
+    .live.turned .card :is(.cue, .proj, .btns, .chips) { text-shadow: none; }
   }
-  @media screen and (max-aspect-ratio: 1/1) {
-    .live.between .top .me, .live.turned .top .me { background: none; padding: 0; margin: 0; }
-    .live.turned .card { background: none; box-shadow: none; }
-    .live.turned .card > :not(.cue):not(.proj):not(.btns):not(.chips) { background: rgba(238, 243, 245, .92); box-shadow: 0 0 0 5px rgba(238, 243, 245, .92); }
-  }
-  @media (prefers-reduced-motion: reduce) { .fade .card, .fade .on .card, .fade .pic, .fade .on .pic, .live .pic { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .fade .card, .fade .on .card, .fade .pic, .fade .on .pic, .live .pic, .next { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -214,7 +230,7 @@
       <p class="role">Mechanical engineer &middot; Sales &amp; Marketing &middot; Hyderabad, India</p>
       <p class="muted">Waste gas is burnt here and its heat makes steam. Scroll and follow the heat:
          every section of this boiler is a chapter of my story.</p>
-      <a class="cue" href="#inlet">Follow the heat</a>
+      <a class="cue" href="#inlet">Follow the heat<svg class="down" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     </div>
   </section>
@@ -341,6 +357,37 @@
   })();
   var model = null, live = false;
 
+  // The arrow to the next chapter (upright windows): not in the first one, whose button shows the way, and not in the last
+  var next = document.createElement('button');
+  next.type = 'button'; next.className = 'next end'; next.setAttribute('aria-label', 'Next chapter');
+  next.appendChild(document.querySelector('.cue .down').cloneNode(true)); next.firstChild.removeAttribute('class');
+  document.body.insertBefore(next, document.getElementById('main'));
+  next.addEventListener('click', function () {
+    var c = ch[active + 1], key = next.matches(':focus-visible'); if (!c) return;
+    scrollTo({ top: c.offsetTop, behavior: 'instant' }); show();
+    if (key && active === ch.length - 1) c.querySelector('a').focus({ preventScroll: true });   // the arrow goes away here, the keyboard stays in the chapter
+  });
+
+  // The sign in the arrow (first chapter: in the start button) dips once per visit of a chapter, after two seconds of real rest: no finger on the glass, no scrolling, no turning. The button itself never moves
+  var visit = -1, dipped = false, fingers = 0, rest = 0, dip = null;
+  function sign() { return active ? next.firstChild : document.querySelector('.cue .down'); }
+  function calm() {
+    if (dip) {   // touched or scrolled in the middle of it: back in a short glide, not in a jump
+      var e = dip.effect.target, y = getComputedStyle(e).transform; dip.cancel(); dip = null;
+      e.animate([{ transform: y }, { transform: 'none' }], { duration: 120, easing: 'ease-out' });
+    }
+    clearTimeout(rest);
+    if (active !== visit) { visit = active; dipped = false; }
+    if (!dipped && !fingers && !still.matches) rest = setTimeout(function () {
+      if (fingers || hold || document.hidden || !root.classList.contains('fade') || active === ch.length - 1 || Math.abs(place() - active) > .2) return;
+      if (root.classList.contains('between')) return calm();   // the camera is still on its way
+      var e = sign(); if (!e.animate) return;
+      dipped = true;
+      dip = e.animate([{ transform: 'none', easing: 'ease-in-out' }, { transform: 'translateY(6px)', easing: 'ease-in-out' }, { transform: 'none' }], { id: 'nudge', duration: 1400 });
+      dip.onfinish = function () { dip = null; };
+    }, 2000);
+  }
+
   // The chapter that fills most of the window
   function chapter() {
     var y = scrollY + innerHeight / 2, i = ch.length - 1;
@@ -352,6 +399,7 @@
     if (live) wake();
     if (a === active) return;
     active = a;
+    next.classList.toggle('end', !a || a === ch.length - 1);
     ch.forEach(function (c, i) {
       c.classList.toggle('on', i === a);
       c.classList.toggle('past', i < a);
@@ -363,7 +411,7 @@
   function mode() {
     var here = chapter(), was = root.classList.contains('fade'), want = can3d || !still.matches;
     width = innerWidth;
-    root.classList.toggle('fade', want);
+    root.classList.toggle('fade', want); root.classList.toggle('live', want && !!model);   // live makes room for the arrow, so it counts below
     if (want && ch.some(function (c) {
       var p = c.querySelector('.panel'), s = getComputedStyle(p), k = c.querySelector('.card');
       return k.getBoundingClientRect().height > p.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom) + 1 || k.scrollHeight > k.clientHeight + 2;
@@ -371,7 +419,7 @@
     if (active >= 0 && was !== root.classList.contains('fade')) scrollTo({ top: ch[here].offsetTop, behavior: 'instant' });
     arrange();
     live = !!model && root.classList.contains('fade');
-    if (live) { fit(); at = goal(); draw(); }
+    if (live) { fit(); if (!cost) probe(); at = goal(); draw(); }
     root.classList.toggle('live', live);
     if (!live) root.classList.remove('between', 'turned', 'drag');
     active = -1; show();
@@ -406,6 +454,7 @@
       var p = ch[i].querySelector('.panel'), img = p.querySelector('img'), o = p.getBoundingClientRect(), w = o.width, h = o.height, H = fade ? canvas.clientHeight || h : h, k = c.cam[up], s = c.still[up], b = up ? c.boxUp || c.box : c.box, side = up || !c.side ? .5 : 1, foot = !up && c.foot || .5, f, cx, cy;
       var g = 8 + Math.min(w, h) * .012, card = p.querySelector('.card'), rects = [].slice.call(/, 0\)$/.test(getComputedStyle(card).backgroundColor) && !ch[i].classList.contains('low') ? card.children : [card]).map(function (e) { var r = e.getBoundingClientRect(); return [r.left - o.left - g, r.top - o.top - g, r.right - o.left + g, r.bottom - o.top + g]; });
       bars.forEach(function (e) { var r = e.getBoundingClientRect(), y = e.className === 'pipe' ? h - r.height : (e.parentNode.offsetHeight - r.height) / 2; rects.push([r.left - g, y - g, r.right + g, y + r.height + g]); });
+      if (i && i < CAMS.length - 1 && next.offsetHeight) { var ny = parseFloat(getComputedStyle(next).top), nw = next.offsetWidth / 2; rects.push([w / 2 - nw - g, ny - g, w / 2 + nw + g, ny + 2 * nw + g]); }
       var d = Math.hypot(k[3] - k[0], k[4] - k[2]), sx = (k[3] - k[0]) / d, sz = (k[4] - k[2]) / d, low = Math.min(h, innerHeight);
       var seen = function (b) {   // edges of a box in the picture, for a focal length of 1
         var u0 = 9, u1 = -9, v0 = 9, v1 = -9;
@@ -441,48 +490,83 @@
   }
 
   /* ---- live 3D ---- */
-  var at = 0, turn = 0, lift = 0, time = 9, last = 0, lastInput = 0, frame = 0, odd = false, dpr = 1, slow = 0, count = 0, before = 0;
+  var at = 0, turn = 0, lift = 0, time = 9, last = 0, lastInput = 0, frame = 0, odd = false, before = 0, scrolled = 0, drawn = 0;
+  var dpr = 1, full = 1, quick = 1, cost = 0, times = [], LEAST = .8, beat = 16.7, longest = 16.7, beats = [], call = 0, step = 1;   // sharpness now, at rest and while something moves; cost = ms for one sharp picture of the slowest chapter; beat = ms between two refreshes of the screen (90 Hz: 11), step = a picture every so many beats
   function place() {   // scroll position in chapters, 0 to 7
     var i = ch.length - 1, y = scrollY;
     while (i > 0 && ch[i].offsetTop > y) i--;
     return i === ch.length - 1 ? i : i + (y - ch[i].offsetTop) / (ch[i + 1].offsetTop - ch[i].offsetTop);
   }
-  function goal() {    // the camera rests at each chapter and travels in between
-    var p = place(), i = Math.floor(p), k = Math.min(1, Math.max(0, (p - i - .15) / .7));
-    return i + k * k * (3 - 2 * k);
+  function goal() {    // the camera goes evenly with the scroll; when the visitor stops at a text it settles in the view made for that text
+    var p = place(), i = Math.floor(p), k = p - i, n = Math.round(p);
+    if (still.matches) { k = Math.min(1, Math.max(0, (k - .15) / .7)); return i + k * k * (3 - 2 * k); }
+    return Math.abs(p - n) <= .2 && performance.now() - scrolled > 200 ? n : i + k - .6 * Math.sin(2 * Math.PI * k) / (2 * Math.PI);
   }
   function fit() {
     model.size(canvas.clientWidth || innerWidth, canvas.clientHeight || innerHeight, dpr);
   }
+  function sharp(d) { if (d !== dpr) { dpr = d; fit(); return true; } }
   function draw() { model.draw(at, turn, lift, time, views); }
+  function probe() {   // how long this device needs for a picture, measured once before the boiler is shown: so the sharpness is right before the first scroll
+    var g = model.gl.getContext(), one = new Uint8Array(4), a = at;
+    [3, 3, 4].forEach(function (c, i) { var t = performance.now(); at = c; draw(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, one); if (i) cost = Math.max(cost, performance.now() - t); });
+    at = a;
+    var part = function () { return Math.sqrt(Math.max(0, .85 * beat * step / cost - .2) / .8); };   // a fifth of the cost are triangles, the rest goes with the number of pixels
+    if (full * part() < LEAST && beat < 12) step = 2;   // even pictures on every second beat look calmer than a mixture
+    quick = Math.min(full, Math.max(LEAST, full * part()));
+  }
+  function pulse(now) {   // the rhythm of the screen: the lower quarter of the last 24 distances; some phones change it when touched
+    if (call && now > call) { beats.push(now - call); if (beats.length === 24) { beats.sort(function (a, b) { return a - b; }); beat = Math.max(6.5, Math.min(longest, beats[6])); beats = []; } }
+    call = now;
+  }
   function texts() {
-    var p = place(), g = goal();
-    root.classList.toggle('between', Math.abs(p - Math.round(p)) > .2 || Math.abs(at - g) > .03);
+    var p = place(), n = Math.round(p), hidden = root.classList.contains('between');   // the text goes when the camera has left its view and comes when it is nearly there
+    root.classList.toggle('between', Math.abs(p - n) > .2 || Math.abs(at - n) > (hidden ? .05 : .13));
     root.classList.toggle('turned', Math.abs(turn) > .03 || Math.abs(lift) > .3);
   }
-  function wake() { lastInput = performance.now(); if (!frame) { last = 0; frame = requestAnimationFrame(tick); } }
+  function wake() { lastInput = performance.now(); if (!frame) { last = call = 0; frame = requestAnimationFrame(tick); } }
   function tick(now) {
     frame = 0;
     if (!live) return;
-    var dt = last ? Math.min(.1, (now - last) / 1000) : .016, raw = last ? now - last : 0, g = goal(), d = g - at, moving, p = place();
+    pulse(now);
+    if (last && step * beat < 24 && now - last < (step - .5) * beat) { frame = requestAnimationFrame(tick); return; }
+    var dt = last ? Math.min(.1, (now - last) / 1000) : .016, raw = last ? now - last : 0, p = place(), g, moving;
     last = now;
-    if (still.matches) at = g; else { var v = d * (1 - Math.exp(-dt * 7)), most = dt * 5; at += Math.max(-most, Math.min(most, v)); if (Math.abs(g - at) < .0004) at = g; }
-    if (before !== p) { var f = Math.max(0, 1 - Math.abs(p - before) * 3); turn *= f; lift *= f; before = p; if (Math.abs(turn) < .004) turn = 0; if (Math.abs(lift) < .03) lift = 0; }   // scrolling on turns the boiler back
+    if (before !== p) {   // scrolling on turns the boiler back
+      var f = Math.max(0, 1 - Math.abs(p - before) * 3); turn *= f; lift *= f; before = p; scrolled = performance.now();
+      if (Math.abs(turn) < .004) turn = 0; if (Math.abs(lift) < .03) lift = 0;
+    }
+    g = goal();
+    if (still.matches) at = g; else { var v = (g - at) * (1 - Math.exp(-dt * (g === Math.round(g) ? 7 : 12))), most = dt * 5; at += Math.max(-most, Math.min(most, v)); if (Math.abs(g - at) < .001) at = g; }
     moving = at !== g || now - lastInput < 150;
     texts();
     if (!still.matches) time += dt;
     odd = !odd;
-    if (moving || odd) draw();                         // gas and steam alone: every second frame
-    if (moving && raw) {                               // too slow for this device: fewer pixels, in the end the stills
-      slow += raw; if (++count === 20) { var ms = slow / 20; slow = count = 0; if (ms > 120 && dpr <= .8) return drop(); if (ms > 45 && dpr > .8) { dpr = Math.max(.8, dpr * .75); fit(); draw(); } }
+    if (moving) { sharp(quick); draw(); drawn = now; }
+    else if (now - lastInput > 300 && sharp(full) || odd && now - drawn > (dpr < full ? 0 : 2 * cost)) { draw(); drawn = now; }   // at rest: sharp; gas alone every second frame, on a slow device less often, so that the next scroll finds it free
+    if (moving && raw && raw < 400) {   // slower than the rhythm asks for: fewer pixels while something moves, then every second beat, in the end the stills
+      times.push(raw);
+      if (times.length === 12) {
+        times.sort(function (a, b) { return a - b; }); var ms = 0, due = beat * (step * beat < 24 ? step : 1), most = 1.2 * due; for (var j = 0; j < 10; j++) ms += times[j] / 10;
+        if (times[9] > 1.6 * due) ms = Math.max(ms, 1.3 * due);   // three late pictures of twelve are seen as a stutter, whatever the mean says
+        var even = times[10] - times[1] < 3; times = [];   // without the two longest: one hiccup is no slow device
+        if (ms > 120 && quick <= LEAST) return drop();
+        if (ms > most) {
+          if (ms < 36 && even && cost * (.2 + .8 * quick * quick / full / full) < ms * .5) beat = longest = ms;   // even, and far longer than a picture takes: the screen itself is that slow (a phone saving power shows 30 pictures a second)
+          else if (quick > LEAST) quick = Math.max(LEAST, quick * Math.max(.6, Math.min(.9, Math.sqrt(most * .8 / ms))));
+          else if (step === 1 && beat < 12) { step = 2; quick = Math.min(full, LEAST * 1.3); }
+          else if (matchMedia('(pointer: coarse)').matches) root.classList.add('slow');   // the glass without its blur
+        }
+      }
     }
-    if (moving || (!still.matches && now - lastInput < 30000)) frame = requestAnimationFrame(tick);   // after half a minute without a visitor nothing is drawn any more
+    if (moving || (!still.matches && now - lastInput < 30000) || dpr < full) frame = requestAnimationFrame(tick);   // after half a minute without a visitor nothing is drawn any more
   }
   function drop() { model = null; can3d = false; ahead = true; mode(); }
   function start() {
     if (!can3d) { ahead = true; active = -1; show(); return; }
     var small = Math.min(screen.width, screen.height) <= 820 && matchMedia('(pointer: coarse)').matches || innerWidth <= 480, px = Math.max(1.5, Math.min(devicePixelRatio || 1, 2));   // at least 1.5: thin rails and seams stay calm
-    dpr = Math.min(px, Math.sqrt(3.7e6 / (innerWidth * innerHeight)));
+    dpr = full = quick = Math.min(px, Math.sqrt(3.7e6 / (innerWidth * innerHeight)));
+    (function count(now) { if (!live && can3d) { pulse(now); requestAnimationFrame(count); } })(0);   // the rhythm of the screen while the model loads
     canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (model) drop(); });
     import('./3d/boiler.js').then(function (m) { return m.boiler(canvas, { small: small }); }).then(function (m) { model = m; before = place(); mode(); wake(); }).catch(function () { drop(); });
   }
@@ -491,6 +575,11 @@
   document.getElementById('main').addEventListener('pointerdown', function (e) { if (live && e.isPrimary && !e.button && !e.target.closest(e.pointerType === 'mouse' ? '.card > *' : 'a')) hold = { x: e.clientX, y: e.clientY, id: e.pointerId, mouse: e.pointerType === 'mouse' }; });
   addEventListener('pointermove', function (e) {
     if (!hold || e.pointerId !== hold.id || !live) return;
+    if (!hold.mouse && !hold.turns) {   // a finger turns the boiler only after a clear sideways movement; one that goes up or down scrolls
+      var dx = Math.abs(e.clientX - hold.x), dy = Math.abs(e.clientY - hold.y);
+      if (dy > 12 && dy > dx / 2) hold = null; else if (dx > 24) { hold.turns = true; hold.x = e.clientX; }
+      return;
+    }
     turn = Math.max(-.4, Math.min(.4, turn - (e.clientX - hold.x) * (hold.mouse ? .0022 : .0034)));
     if (hold.mouse) lift = Math.max(-2.5, Math.min(4.5, lift + (e.clientY - hold.y) * .014));
     hold.x = e.clientX; hold.y = e.clientY; if (hold.mouse && !root.classList.contains('drag')) getSelection().removeAllRanges(); root.classList.add('drag'); wake();
@@ -499,10 +588,12 @@
 
   mode();
   addEventListener('scroll', show, { passive: true });
+  ['touchstart', 'touchend', 'touchcancel'].forEach(function (n) { addEventListener(n, function (e) { fingers = e.touches.length; calm(); }, { passive: true }); });
+  ['scroll', 'pointerdown', 'pointerup', 'load'].forEach(function (n) { addEventListener(n, calm, { passive: true }); });
   addEventListener('resize', function () { if (innerWidth !== width || innerWidth > 760) mode(); }); // not when a phone hides its address bar
   if (still.addEventListener) still.addEventListener('change', mode);
   if (document.fonts) document.fonts.ready.then(mode);
-  document.addEventListener('visibilitychange', function () { if (live && !document.hidden) wake(); });
+  document.addEventListener('visibilitychange', function () { if (live && !document.hidden) wake(); calm(); });
   // The boiler (or, without it, the next picture) is loaded only after the first screen is complete
   addEventListener('load', start);
   // Keyboard: a link inside a chapter brings its chapter on the screen

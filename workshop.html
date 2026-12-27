@@ -58,8 +58,7 @@
   .ig figure, .wh figure { height: clamp(260px, 26.5vw, 380px); }
   .st figure, .cd figure { height: clamp(210px, 21vw, 300px); }
   .proj.wh figure img { object-position: 50% 100%; }   /* the numbers stand at the lower edge: never cut them */
-  .proj.ig figure { background: #fff; border: 1px solid var(--tint); } .proj.ig figure img, .proj.cd figure img { object-fit: contain; }
-  .proj.cd figure { background: #0f2341; }
+  .proj.cd figure { background: #0f2341; } .proj.cd figure img { object-fit: contain; }
   .ms { grid-column: span 8; display: flex; gap: 24px; }
   .ms figure { flex: 0 0 46%; margin: 0; display: flex; gap: 14px; justify-content: center; padding-top: 20px; height: 330px; background: var(--tint); }
   .proj.ms figure img { width: 172px; height: auto; align-self: flex-start; min-width: 0; }
@@ -113,13 +112,13 @@
 
   <div class="wrap grid">
     <article class="proj ig">
-      <figure><img src="workshop/igccst.webp" alt="Cryogenics hub: the storage dewar simulation, a round vessel with liquid nitrogen and its insulation" width="1370" height="678"></figure>
+      <figure><img src="workshop/igccst.webp" alt="Cryogenics hub: an MRI magnet in 3D, cut open to show its orange coils, with the patient table and purple field lines; a white cloud of helium leaves at the top" width="1370" height="678"></figure>
       <div class="body">
         <h2>IGCCST 2026 Cryogenics Simulation Hub</h2>
         <p class="kind">Open source &middot; React</p>
         <p class="pr"><b>Problem</b>Cryogenics is hard to picture: liquefaction cycles, boil-off and superconductors live in equations and charts.</p>
-        <p class="pr"><b>Result</b>30 animated simulations with live sliders, from Joule-Thomson cooling to LH<sub>2</sub> storage and mK dilution fridges, plus a cryogen database and the conference schedule. Made for the Indo-German conference held at IIT Kharagpur on 9-11 November 2026.</p>
-        <div class="chips"><span>30 simulations</span><span>Canvas animation</span><span>Compare &amp; kiosk mode</span><span>Works offline (PWA)</span></div>
+        <p class="pr"><b>Result</b>30 animated simulations you can change, from Joule-Thomson cooling to LH<sub>2</sub> storage and mK dilution fridges, plus a cryogen database and the conference schedule. A storage dewar, a liquefier and an MRI magnet are in 3D. Made for the Indo-German conference held at IIT Kharagpur on 9-11 November 2026.</p>
+        <div class="chips"><span>30 simulations</span><span>3 of them in 3D</span><span>Compare &amp; slideshow</span><span>Offline once opened (PWA)</span></div>
         <div class="btns"><a class="primary" href="https://igccst.adaripraveen.com">Open live hub</a><a href="https://github.com/Praviadari/igccst-cryo-sims">Source</a></div>
         <p class="note">Teaching models from textbook physics, not for design.</p>
       </div>
@@ -139,15 +138,15 @@
     </article>
 
     <article class="proj st">
-      <figure><img src="workshop/steam.webp" alt="Steam simulator: hot gas passing the boiler tubes, with the steam drum beside them" width="960" height="542" loading="lazy"></figure>
+      <figure><img src="workshop/steam.webp" alt="Steam simulator: a small power plant in 3D, cut open; boiler with steam drum at the left, turbine and generator at the right, condenser below, pump in front" width="960" height="542" loading="lazy"></figure>
       <div class="body">
-        <h2>Steam &amp; WHRB Simulator</h2>
-        <p class="kind">Learning platform &middot; Python</p>
+        <h2>Steam Simulator</h2>
+        <p class="kind">Learning platform &middot; JavaScript</p>
         <p class="pr"><b>Problem</b>Steam engineering is learnt from static tables and rules of thumb.</p>
-        <p class="pr"><b>Result</b>Eight interactive labs: waste heat boiler heat balance, steam tables, traps, Rankine cycle, heat transfer and boiler start-up.</p>
-        <div class="chips"><span>Streamlit</span><span>Plotly</span><span>IF97-style tables</span><span>162 tests</span></div>
-        <div class="btns"><a class="primary" href="https://steam.adaripraveen.com">Open live demo</a></div>
-        <p class="note">First load takes 20-60 s while Python starts in your browser. Teaching model, not for design.</p>
+        <p class="pr"><b>Result</b>Three labs in 3D that open at once: a power cycle with its T-s diagram, steam traps cut open, and a boiler start-up in seven steps. All eight older labs are still there.</p>
+        <div class="chips"><span>IAPWS-IF97</span><span>T-s diagram</span><span>Cut open in 3D</span><span>Instant, no install</span></div>
+        <div class="btns"><a class="primary" href="https://steam.adaripraveen.com">Open live labs</a><a href="https://steam.adaripraveen.com/all/">All eight older labs</a></div>
+        <p class="note">The older labs are slower: the first load takes 20-60 s while Python starts in your browser. Teaching model, not for design.</p>
       </div>
     </article>
 
@@ -188,7 +187,7 @@
   </div>
 
   <p class="wrap how"><span>Your data: the WHRB, steam and Chandas tools run in your browser, and what you type there stays on your device.
-     The two Python tools (steam and Chandas) load Python from public file servers.
+     Chandas and the older steam labs load Python from public file servers.
      The cryogenics hub also runs in your browser, but it counts visits with Cloudflare Web Analytics.
      Mridanga Seva is different: it has accounts, and it keeps its users' data on a server (Supabase).</span></p>
 </main>

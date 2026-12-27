@@ -368,13 +368,13 @@
     if (key && active === ch.length - 1) c.querySelector('a').focus({ preventScroll: true });   // the arrow goes away here, the keyboard stays in the chapter
   });
 
-  // The sign in the arrow (first chapter: in the start button) dips once per visit of a chapter, after two seconds of real rest: no finger on the glass, no scrolling, no turning. The button itself never moves
+  // The sign in the arrow (first chapter: in the start button) goes down once per visit of a chapter, after two seconds of real rest: no finger on the glass, no scrolling, no turning. It sinks, fades out below and comes back from above, two rounds in 3.4 s. The button itself never moves
   var visit = -1, dipped = false, fingers = 0, rest = 0, dip = null;
   function sign() { return active ? next.firstChild : document.querySelector('.cue .down'); }
   function calm() {
     if (dip) {   // touched or scrolled in the middle of it: back in a short glide, not in a jump
-      var e = dip.effect.target, y = getComputedStyle(e).transform; dip.cancel(); dip = null;
-      e.animate([{ transform: y }, { transform: 'none' }], { duration: 120, easing: 'ease-out' });
+      var e = dip.effect.target, c = getComputedStyle(e), y = c.transform, o = c.opacity; dip.cancel(); dip = null;
+      e.animate([{ transform: y, opacity: o }, { transform: 'none', opacity: 1 }], { duration: 120, easing: 'ease-out' });
     }
     clearTimeout(rest);
     if (active !== visit) { visit = active; dipped = false; }
@@ -383,7 +383,13 @@
       if (root.classList.contains('between')) return calm();   // the camera is still on its way
       var e = sign(); if (!e.animate) return;
       dipped = true;
-      dip = e.animate([{ transform: 'none', easing: 'ease-in-out' }, { transform: 'translateY(6px)', easing: 'ease-in-out' }, { transform: 'none' }], { id: 'nudge', duration: 1400 });
+      dip = e.animate([
+        { offset: 0, transform: 'none', opacity: 1, easing: 'cubic-bezier(.45, 0, .75, .75)' },
+        { offset: .3, transform: 'translateY(5px)', opacity: 1, easing: 'linear' },
+        { offset: .5, transform: 'translateY(11px)', opacity: 0, easing: 'step-end' },   // out of sight: to the top
+        { offset: .52, transform: 'translateY(-10px)', opacity: 0, easing: 'cubic-bezier(.2, .6, .4, 1)' },
+        { offset: 1, transform: 'none', opacity: 1 }
+      ], { id: 'nudge', duration: 1700, iterations: 2 });
       dip.onfinish = function () { dip = null; };
     }, 2000);
   }

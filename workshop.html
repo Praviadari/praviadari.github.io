@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workshop · Adari Praveen</title>
-<meta name="description" content="Tools Adari Praveen builds after hours: 30 cryogenics simulations, a waste heat payback estimator, a steam simulator, a Telugu metre engine and a kirtan class app, with live demos.">
+<meta name="description" content="Tools Adari Praveen builds after hours: 30 cryogenics simulations, a waste heat payback estimator, a steam simulator, a Telugu metre engine, a programming language in Telugu and a kirtan class app, with live demos.">
 <meta property="og:title" content="Adari Praveen - Workshop">
-<meta property="og:description" content="Cryogenics simulations, a waste heat payback estimator, a steam simulator, a Telugu metre engine and a kirtan class app. Live demos.">
+<meta property="og:description" content="Cryogenics simulations, a waste heat payback estimator, a steam simulator, a Telugu metre engine, a programming language in Telugu and a kirtan class app. Live demos.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adaripraveen.com/workshop.html">
 <meta property="og:image" content="https://adaripraveen.com/og.jpg">
@@ -58,18 +58,19 @@
   .ig figure, .wh figure { height: clamp(260px, 26.5vw, 380px); }
   .st figure, .cd figure { height: clamp(210px, 21vw, 300px); }
   .proj.wh figure img { object-position: 50% 100%; }   /* the numbers stand at the lower edge: never cut them */
-  .proj.cd figure { background: #0f2341; } .proj.cd figure img { object-fit: contain; }
-  .ms { grid-column: span 8; display: flex; gap: 24px; }
+  .proj.cd figure img { object-fit: contain; }
+  .ms { grid-column: span 7; display: flex; gap: 24px; }
   .ms figure { flex: 0 0 46%; margin: 0; display: flex; gap: 14px; justify-content: center; padding-top: 20px; height: 330px; background: var(--tint); }
   .proj.ms figure img { width: 172px; height: auto; align-self: flex-start; min-width: 0; }
-  .idea { grid-column: span 4; }
+  .mn { grid-column: span 5; }
+  .proj.mn figure { height: auto; }   /* the whole picture: program at the left, output at the right */
+  .proj.mn figure img { mix-blend-mode: multiply; }   /* its white takes the light background of the figure */
   .chips { font-size: 14px; font-weight: 550; margin-top: 8px; }
   .chips span:not(:last-child)::after { content: ", "; white-space: pre; }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
   .btns a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-weight: 650; text-underline-offset: 4px; }
   .btns .primary { padding: 0 16px; border-radius: 8px; background: var(--ink); color: #fff; text-decoration: none; }
   .note { font-size: 13px; margin-top: 10px; }
-  .soon { font-weight: 650; }
   .how { font-size: 14px; padding-top: 28px; padding-bottom: 28px; }
   .how span { display: block; max-width: 860px; }
   footer { font-size: 13px; padding-bottom: 28px; }
@@ -81,11 +82,11 @@
     .grid { display: block; padding-top: 20px; } .proj { margin-bottom: 40px; }
     .proj:not(.ms) figure { height: auto; }
     .ms { display: block; } .ms figure { margin-bottom: 16px; height: 290px; } .proj.ms figure img { width: 145px; }
-    .idea { margin-bottom: 8px; }
+    .mn { margin-bottom: 8px; }
   }
   @media (min-width: 761px) and (max-width: 1000px) {
-    .ig, .wh, .st, .cd { grid-column: span 6; } .ms, .idea { grid-column: span 12; }
-    .proj:not(.ms) figure { height: 200px; }
+    .ig, .wh, .st, .cd { grid-column: span 6; } .ms, .mn { grid-column: span 12; }
+    .proj:not(.ms):not(.mn) figure { height: 200px; }
   }
 </style>
 </head>
@@ -104,7 +105,7 @@
   <div class="stage">Stack &middot; the workshop</div>
   <h1>Things I build after hours</h1>
   <p class="lead">Small tools that make heat, cold and Telugu verse easier to see, built with AI-assisted development.
-     Four of them run in your browser with no sign-up. Mridanga Seva is a real app with accounts and a server.</p>
+     Five of them run in your browser with no sign-up. Mridanga Seva is a real app with accounts and a server.</p>
 </div>
 </header>
 
@@ -151,15 +152,15 @@
     </article>
 
     <article class="proj cd">
-      <figure><img src="workshop/chandas.webp" alt="Chandas Compile: a Telugu line split into eight syllables, each marked U for Guru or I for Laghu" width="1080" height="390" loading="lazy"></figure>
+      <figure><img src="workshop/chandas.webp" alt="Chandas Compile: a line of Vemana split into eleven syllables, marked U for Guru or I for Laghu, with the metre named Ataveladi" width="1080" height="390" loading="lazy"></figure>
       <div class="body">
         <h2>Chandas Compile</h2>
         <p class="kind">Python</p>
         <p class="pr"><b>Problem</b>Telugu metre (chandassu) is checked by ear and by hand.</p>
-        <p class="pr"><b>Result</b>A rule engine that turns a line into a Guru/Laghu bit pattern a computer can check, and shows which rule marked each syllable.</p>
-        <div class="chips"><span>Pure Python</span><span>Finite-state machine</span><span>Pyodide</span></div>
+        <p class="pr"><b>Result</b>Paste a verse and it names the metre, marks every syllable Guru or Laghu, and shows where prasa or yati fails. It knows 28 metres, from Utpalamala to Ataveladi.</p>
+        <div class="chips"><span>Pure Python</span><span>28 metres</span><span>Prasa &amp; yati</span><span>Pyodide</span></div>
         <div class="btns"><a class="primary" href="https://chandas.adaripraveen.com">Try it live</a></div>
-        <p class="note">Early version. Syllables before a conjunct are still marked wrong: the <span lang="te">అ</span> in <span lang="te">అమ్మ</span> comes out as Laghu and should be Guru.</p>
+        <p class="note">It does not undo sandhi by itself, so a right verse can fail yati; it then shows the letter that would fit.</p>
       </div>
     </article>
 
@@ -176,17 +177,22 @@
       </div>
     </article>
 
-    <article class="proj idea">
+    <article class="proj mn">
+      <figure><img src="workshop/mana.webp" alt="mana playground: a three-line program with Telugu keywords at the left; its output at the right, 7 x 1 = 7 to 7 x 5 = 35" width="1080" height="390" loading="lazy"></figure>
       <div class="body">
-        <span class="soon">Idea in work</span>
-        <h2>mana-ai</h2>
-        <p class="kind">Early stage, nothing to try yet</p>
-        <p class="pr"><b>Idea</b>Telugu-first computing: a programming language with Telugu keywords, and a research track for Telugu language models.</p>
+        <h2>mana</h2>
+        <p class="kind">Programming language, early version</p>
+        <p class="pr"><b>Problem</b>Programming is taught in English words, also to children who think in Telugu.</p>
+        <p class="pr"><b>Result</b>A small language with Telugu keywords and error messages in Telugu and English. The playground has 22 short lessons and runs in the browser.</p>
+        <div class="chips"><span>Telugu keywords</span><span>22 lessons</span><span>Runs in the browser</span></div>
+        <div class="btns"><a class="primary" href="https://mana.adaripraveen.com">Try it live</a></div>
+        <p class="note">Early version; the Telugu wording is still being checked.</p>
       </div>
     </article>
   </div>
 
-  <p class="wrap how"><span>Your data: the WHRB, steam and Chandas tools run in your browser, and what you type there stays on your device.
+  <p class="wrap how"><span>Your data: the WHRB, steam, Chandas and mana tools run in your browser, and what you type there stays on your device.
+     Only if you make a share link in mana, the link itself holds your program: whoever gets the link can read it.
      Chandas and the older steam labs load Python from public file servers.
      The cryogenics hub also runs in your browser, but it counts visits with Cloudflare Web Analytics.
      Mridanga Seva is different: it has accounts, and it keeps its users' data on a server (Supabase).</span></p>

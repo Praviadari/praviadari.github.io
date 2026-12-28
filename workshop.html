@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workshop · Adari Praveen</title>
-<meta name="description" content="Tools Adari Praveen builds after hours: 30 cryogenics simulations, a waste heat payback estimator, a steam simulator, a Telugu metre engine, a programming language in Telugu and a kirtan class app, with live demos.">
+<meta name="description" content="Tools Adari Praveen builds after hours: 30 cryogenics simulations, a waste heat payback estimator, a steam simulator, a Telugu metre engine, a programming language in Telugu, a kirtan class app, a lift board, a hall air monitor and drone rules practice, with live demos.">
 <meta property="og:title" content="Adari Praveen - Workshop">
-<meta property="og:description" content="Cryogenics simulations, a waste heat payback estimator, a steam simulator, a Telugu metre engine, a programming language in Telugu and a kirtan class app. Live demos.">
+<meta property="og:description" content="Cryogenics simulations, a waste heat payback estimator, a steam simulator, a Telugu metre engine, a programming language in Telugu, a kirtan class app, a lift board, a hall air monitor and drone rules practice. Live demos.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adaripraveen.com/workshop.html">
 <meta property="og:image" content="https://adaripraveen.com/og.jpg">
@@ -65,12 +65,17 @@
   .mn { grid-column: span 5; }
   .proj.mn figure { height: auto; }   /* the whole picture: program at the left, output at the right */
   .proj.mn figure img { mix-blend-mode: multiply; }   /* its white takes the light background of the figure */
+  .pic { grid-column: span 6; }
+  .proj.pic figure { height: auto; }   /* the whole picture, never cut */
+  .proj.pic.ai figure img { mix-blend-mode: multiply; }
+  .dr { grid-column: span 12; display: flex; gap: 36px; }   /* alone in its row: picture beside the words */
+  .proj.dr figure { flex: 0 0 calc((100% - 36px) * .56); align-self: flex-start; margin: 0; }
   .chips { font-size: 14px; font-weight: 550; margin-top: 8px; }
   .chips span:not(:last-child)::after { content: ", "; white-space: pre; }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
   .btns a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-weight: 650; text-underline-offset: 4px; }
   .btns .primary { padding: 0 16px; border-radius: 8px; background: var(--ink); color: #fff; text-decoration: none; }
-  .note { font-size: 13px; margin-top: 10px; }
+  .note { font-size: 13px; margin-top: 10px; } .note a { white-space: nowrap; }
   .how { font-size: 14px; padding-top: 28px; padding-bottom: 28px; }
   .how span { display: block; max-width: 860px; }
   footer { font-size: 13px; padding-bottom: 28px; }
@@ -82,11 +87,13 @@
     .grid { display: block; padding-top: 20px; } .proj { margin-bottom: 40px; }
     .proj:not(.ms) figure { height: auto; }
     .ms { display: block; } .ms figure { margin-bottom: 16px; height: 290px; } .proj.ms figure img { width: 145px; }
-    .mn { margin-bottom: 8px; }
+    .dr { display: block; } .proj.dr figure { margin-bottom: 16px; }
+    .proj:last-child { margin-bottom: 8px; }
   }
   @media (min-width: 761px) and (max-width: 1000px) {
-    .ig, .wh, .st, .cd { grid-column: span 6; } .ms, .mn { grid-column: span 12; }
-    .proj:not(.ms):not(.mn) figure { height: 200px; }
+    .ig, .wh, .st, .cd { grid-column: span 6; } .ms, .mn, .pic { grid-column: span 12; }
+    .proj:not(.ms):not(.mn):not(.pic) figure { height: 200px; }
+    .dr { display: block; } .proj.dr figure { margin-bottom: 16px; }
   }
 </style>
 </head>
@@ -105,7 +112,7 @@
   <div class="stage">Stack &middot; the workshop</div>
   <h1>Things I build after hours</h1>
   <p class="lead">Small tools that make heat, cold and Telugu verse easier to see, built with AI-assisted development.
-     Five of them run in your browser with no sign-up. Mridanga Seva is a real app with accounts and a server.</p>
+     Eight of them run in your browser with no sign-up. Mridanga Seva is a real app with accounts and a server.</p>
 </div>
 </header>
 
@@ -189,9 +196,48 @@
         <p class="note">Early version; the Telugu wording is still being checked.</p>
       </div>
     </article>
+
+    <article class="proj pic li">
+      <figure><img src="workshop/lift.webp" alt="Lift: Ravi drives from Marripalem to College gate, leaves at 19:23, three seats free; the way is drawn on a map of the main roads" width="1080" height="390" loading="lazy"></figure>
+      <div class="body">
+        <h2>Lift</h2>
+        <p class="kind">Demo of a web app &middot; JavaScript</p>
+        <p class="pr"><b>Problem</b>Many people of one college or housing society drive the same way with empty seats.</p>
+        <p class="pr"><b>Result</b>A free lift board for one group. It knows the main roads, so it also finds the driver who passes by. In the demo you play both the rider and the driver.</p>
+        <div class="chips"><span>Main-road map</span><span>Finds drivers on the way</span><span>No money, no GPS</span></div>
+        <div class="btns"><a class="primary" href="https://lift.adaripraveen.com">Try it live</a></div>
+        <p class="note">People and lifts are made up. Map: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+      </div>
+    </article>
+
+    <article class="proj pic ai">
+      <figure><img src="workshop/air.webp" alt="Hall air: the same full hall twice, with dots for CO2 in the air; 3,360 ppm as it is, 1,810 ppm with enough fresh air" width="1080" height="390" loading="lazy"></figure>
+      <div class="body">
+        <h2>Hall Air Monitor</h2>
+        <p class="kind">Simulation &middot; JavaScript</p>
+        <p class="pr"><b>Problem</b>A full meeting hall gets stuffy, and nobody can see how much fresh air is missing.</p>
+        <p class="pr"><b>Result</b>Describe a hall and watch its CO<sub>2</sub> climb over the meeting, see the missing fresh air and what would help. A live dashboard shows three zones on simulated readings.</p>
+        <div class="chips"><span>CO<sub>2</sub> over the meeting</span><span>ASHRAE 62.1 fresh air</span><span>Simulated dashboard</span></div>
+        <div class="btns"><a class="primary" href="https://air.adaripraveen.com">Try it live</a></div>
+        <p class="note">A first look with assumed leak rates, not tested against a real sensor. Not a design and not a safety check.</p>
+      </div>
+    </article>
+
+    <article class="proj pic dr">
+      <figure><img src="workshop/dronerules.webp" alt="Drone rules practice: a question on dangerous goods with the right answer marked, the reason and rule 28" width="1080" height="390" loading="lazy"></figure>
+      <div class="body">
+        <h2>Drone rules practice</h2>
+        <p class="kind">JavaScript</p>
+        <p class="pr"><b>Problem</b>The Indian drone rules are long, and they were changed several times.</p>
+        <p class="pr"><b>Result</b>58 questions. Every answer gives the reason, the rule number and a link to the official text. What is still open is listed too.</p>
+        <div class="chips"><span>58 questions</span><span>6 topics</span><span>Rule numbers</span><span>Official links</span></div>
+        <div class="btns"><a class="primary" href="https://dronerules.adaripraveen.com">Try it live</a></div>
+        <p class="note">Practice only. Not legal advice, not an official test. Rules checked on 28-12-2026.</p>
+      </div>
+    </article>
   </div>
 
-  <p class="wrap how"><span>Your data: the WHRB, steam, Chandas and mana tools run in your browser, and what you type there stays on your device.
+  <p class="wrap how"><span>Your data: the WHRB, steam, Chandas, mana, lift, hall air and drone rules tools run in your browser, and what you type there stays on your device.
      Only if you make a share link in mana, the link itself holds your program: whoever gets the link can read it.
      Chandas and the older steam labs load Python from public file servers.
      The cryogenics hub also runs in your browser, but it counts visits with Cloudflare Web Analytics.
